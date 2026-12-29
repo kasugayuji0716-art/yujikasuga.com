@@ -24,7 +24,7 @@ document.addEventListener('keydown', event => {
 
 function arrowDirection(event) {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return 0;
-  if (event.target.closest('video, input, textarea, select, .stages, .language, [contenteditable]')) return 0;
+  if (event.target.closest('video, input, textarea, select, .stages, .language, .snapshots, .compare-controls, [contenteditable]')) return 0;
   return event.key === 'ArrowRight' ? 1 : event.key === 'ArrowLeft' ? -1 : 0;
 }
 
@@ -79,7 +79,7 @@ function initHome() {
       const list = mode === 'list';
       const start = list ? '0 14px' : (2 - i) * 40 + 'px 16px';
       node.animate([{opacity: 0, translate: start}, {opacity: 1, translate: '0 0'}],
-        {duration: 430, delay: (list ? i : Math.abs(i-2)) * 50, easing: ease, fill: 'backwards'});
+        {duration: mobile.matches ? 240 : 430, delay: (list ? i : Math.abs(i-2)) * (mobile.matches ? 23 : 50), easing: ease, fill: 'backwards'});
     });
   }
   if (read('yk-view') === 'list') setView('list', false);
@@ -91,7 +91,7 @@ function initHome() {
   deck.addEventListener('pointerdown', e => {
     dragged = false;
     if (isCarousel() && e.isPrimary && e.button === 0) {
-      gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, start: e.timeStamp, distance: 0 };
+      gesture = { id: e.pointerId, x: e.clientX, y: e.clientY, start: e.timeStamp, distance: 0, limit: topics[center].offsetWidth * .97 };
     }
   });
   deck.addEventListener('pointermove', e => {
@@ -99,11 +99,13 @@ function initHome() {
     const dx = e.clientX - gesture.x;
     if (!dragged && Math.abs(dx) < 7) return;
     if (!dragged && Math.abs(dx) < Math.abs(e.clientY - gesture.y)) { gesture = null; return; }
-    dragged = true;
-    deck.setPointerCapture(e.pointerId);
+    if (!dragged) {
+      dragged = true;
+      deck.setPointerCapture(e.pointerId);
+      deck.classList.add('dragging');
+    }
     gesture.distance = dx;
-    const limit = topics[center].offsetWidth * .97;
-    deck.classList.add('dragging');
+    const { limit } = gesture;
     deck.style.setProperty('--drag', Math.max(-limit, Math.min(limit, dx)) + 'px');
   });
   function release(e) {
@@ -207,7 +209,8 @@ function initHome() {
       choose(index);
       return;
     }
-    if (reduced.matches || gallery.dataset.view !== 'cards' || !link.animate) return;
+    // The phone carousel already centers the card. Let the browser navigate immediately.
+    if (mobile.matches || reduced.matches || gallery.dataset.view !== 'cards' || !link.animate) return;
     event.preventDefault();
     try {
       deal(index);
@@ -228,6 +231,71 @@ function initHome() {
   });
 }
 
+function initAlbum(album) {
+  const stack = $('.prints', album);
+  const photos = $$('.print', stack);
+  const controls = $('.print-controls', album);
+  const [previous, next] = $$('button', controls);
+  let current = 0;
+  function rotate(step) {
+    const moveFocus = stack.contains(document.activeElement);
+    current = (current + step + photos.length) % photos.length;
+    photos.forEach((photo, index) => {
+      photo.dataset.position = (index - current + photos.length) % photos.length;
+      photo.inert = index !== current;
+    });
+    $('output b', controls).textContent = String(current + 1).padStart(2, '0');
+    $('.sr-only', controls).textContent = $('span', photos[current]).textContent;
+    if (moveFocus) photos[current].focus({ preventScroll: true });
+  }
+  previous.addEventListener('click', () => rotate(-1));
+  next.addEventListener('click', () => rotate(1));
+  album.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+    event.preventDefault();
+    rotate(event.key === 'ArrowRight' ? 1 : -1);
+  });
+  let start;
+  stack.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  stack.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) {
+      if (event.cancelable) event.preventDefault();
+      rotate(dx < 0 ? 1 : -1);
+    }
+  });
+  controls.hidden = false;
+}
+
+function initStudy(figure) {
+  const controls = $('.compare-controls', figure);
+  const buttons = $$('button', controls);
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      if (figure.dataset.state === button.dataset.kind) return;
+      figure.dataset.state = button.dataset.kind;
+      buttons.forEach(other => other.setAttribute('aria-pressed', other === button));
+      $('.comparison-name', figure).textContent = button.dataset.title;
+      if (!reduced.matches) $('.comparison', figure).animate([{opacity: .3}, {opacity: 1}], 230);
+    });
+    button.addEventListener('keydown', event => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      const step = event.key === 'ArrowRight' ? 1 : -1;
+      const next = buttons[(index + step + buttons.length) % buttons.length];
+      next.focus();
+      next.click();
+    });
+  });
+  controls.hidden = false;
+}
+
 function initFigures(root) {
   for (const figure of root.querySelectorAll('.workflow')) {
     const stages = [...figure.querySelectorAll('.stages button')];
@@ -237,6 +305,7 @@ function initFigures(root) {
       stages.forEach(other => other.setAttribute('aria-pressed', other === stage));
       label.textContent = String(stages.indexOf(stage) + 1).padStart(2, '0');
       note.textContent = stage.dataset.note;
+      figure.dispatchEvent(new CustomEvent('workflow-step', { detail: stages.indexOf(stage) }));
       if (!reduced.matches) {
         note.animate([{ opacity: 0, translate: '0 4px' }, { opacity: 1, translate: '0 0' }], 220);
       }
@@ -255,12 +324,20 @@ function initFigures(root) {
   }
   const model = root.querySelector('.experiment select');
   if (!model) return;
+  initStudy($('.spectra', root));
   function showRates() {
     const rates = model.value.split(',');
     root.querySelectorAll('.measures div').forEach((row, index) => {
       row.querySelector('i').style.setProperty('--rate', rates[index] + '%');
       row.querySelector('b').textContent = rates[index] + '%';
     });
+    const gain = (rates[0] - rates[1]).toFixed(1);
+    const change = rates[1] - rates[2];
+    const gap = Math.abs(change).toFixed(1);
+    $('.delta', root).textContent = tr(
+      `復元で${gain}ポイント低下。強調を加えると${change > 0 ? '、さらに' : ''}${gap}ポイント${change > 0 ? '低下' : '上昇'}。`,
+      `Restoration cut the error rate by ${gain} percentage points. Blending ${change > 0 ? 'cut it by another' : 'raised it by'} ${gap}.`
+    );
   }
   model.addEventListener('change', showRates);
   window.addEventListener('pageshow', showRates);
@@ -358,6 +435,7 @@ if ($('.portfolio')) {
   initHome();
 } else {
   initFigures(document);
+  if ($('.snapshots')) initAlbum($('.snapshots'));
   if ($('.film')) initFilm($('.film'));
   if ($('.draft')) initContact($('.draft'));
   if ($('.paging')) {

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fdfdfc">
   <title>Research | Yuji Kasuga</title>
-  <meta name="description" content="Speech recognition with a throat microphone">
+  <meta name="description" content="Restoring throat microphone audio for speech recognition">
   <link rel="canonical" href="https://yujikasuga.com/en/research/">
   <link rel="alternate" hreflang="ja" href="https://yujikasuga.com/research/">
   <link rel="alternate" hreflang="en" href="https://yujikasuga.com/en/research/">
@@ -14,25 +14,29 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://yujikasuga.com/en/research/">
   <meta property="og:title" content="Research | Yuji Kasuga">
-  <meta property="og:description" content="Speech recognition with a throat microphone">
+  <meta property="og:description" content="Restoring throat microphone audio for speech recognition">
   <meta property="og:image" content="https://yujikasuga.com/assets/portfolio-en.jpg?v=1dd61bd4a9cd">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Yuji Kasuga’s portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/yk.svg">
-  <link rel="preload" as="image" href="/assets/objects.webp">
-  <link rel="stylesheet" href="/style.css?v=664fe287098d">
+  <link rel="preload" as="image" href="/assets/objects-small.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="/assets/objects.webp" media="(width > 760px)">
+  <link rel="stylesheet" href="/style.css?v=5cd8cb0f2c5b">
   <noscript>
     <style>
-      .controls, .start-film, .jump, .copy { display: none !important }
+      .controls, .start-film, .jump, .copy, .chart-head select { display: none !important }
+      .chart-head h3::after { content: " · Whisper-small" }
       @media (max-width:760px) {
         [data-view="cards"] .deck { display: grid; height: auto; justify-items: center; gap: 22px }
         [data-view="cards"] .deck .topic { position: relative; left: auto; visibility: visible; opacity: 1; transform: none }
       }
     </style>
   </noscript>
-  <script src="/app.js?v=1708975f1f6d" defer></script>
+  <script src="/app.js?v=34b3661df888" defer></script>
+  <script src="/assets/vendor/gsap-3.15.1.min.js" defer></script>
+  <script src="/motion.js?v=269ed14dd5c1" defer></script>
 </head>
 <body class="subpage research">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -99,9 +103,13 @@
       </div>
     </header>
     <div class="detail-body">
-<h2>Turning throat vibrations into text</h2>
-<div class="mic-intro">
-  <svg viewBox="0 0 190 162" role="img" aria-label="A throat microphone against the front of the neck picks up vibrations as the wearer speaks.">
+
+<section class="study" aria-labelledby="study-title">
+  <div class="study-copy" data-reveal>
+    <span class="study-kind">Undergraduate research · Meiji University</span>
+    <h2 id="study-title">Turning throat vibrations into text</h2>
+    <div class="mic-intro">
+      <svg viewBox="0 0 190 162" role="img" aria-label="A throat microphone against the front of the neck picks up vibrations as the wearer speaks.">
     <circle cx="84" cy="81" r="75" fill="#ddf7ec"/>
     <g stroke="#173b36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M22 141q6-13 25-17l12-5 1-24C45 85 36 65 40 45 45 17 75 6 101 18c13 6 20 19 21 35l-2 8 11 15q2 4-9 6l-1 5-6 2 5 3-3 5c1 10-5 12-19 10l-1 17 14 5q16 4 21 12" fill="white"/>
@@ -117,38 +125,112 @@
     <path d="M115 119h6l4-10 4 19 4-33 5 46 5-36 4 24 4-16 3 6h8l3-10 3 16 3-6h12" fill="none" stroke="#12805f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
   </svg>
 
-  <p>A throat microphone picks up vibrations in the neck, so it works well in noisy places. But the voice sounds muffled. I studied how processing the audio before transcription could reduce recognition errors.</p>
-</div>
-<figure class="experiment">
-  <div class="chart-head">
-    <h3>Character error rate by method</h3>
-    <select aria-label="Choose a speech recognition model">
-      <option value="44.7,16.9,16.3">Whisper-small</option>
-      <option value="65.5,20.5,20.1">Whisper-base</option>
-      <option value="33.7,15.0,14.4">Whisper-medium</option>
-      <option value="25.7,13.1,12.5">Whisper-large-v3-turbo</option>
-      <option value="13.8,10.0,9.2">FT Whisper</option>
-      <option value="24.3,9.7,9.4">Qwen3-ASR-1.7B</option>
-      <option value="58.4,16.1,16.3">XLSR</option>
-      <option value="49.7,28.4,28.5">MMS-1B</option>
-      <option value="99.7,43.3,48.3">Zipformer</option>
-    </select>
+      <p>A throat microphone picks up neck vibrations and little background noise. It also misses high frequencies, so voices sound muffled. I used a generative model to restore speech before transcription.</p>
+    </div>
+    <p class="key-result">Character error rate · Whisper-small</p>
+    <div class="result-pair">
+      <div><strong>44.7<small>%</small></strong><span>Original recording</span></div>
+      <svg aria-hidden="true" viewBox="0 0 48 24"><path d="M2 12h42M34 2l11 10-11 10" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/></svg>
+      <div><strong>16.9<small>%</small></strong><span>After restoration</span></div>
+    </div>
   </div>
-  <div class="measures" aria-live="polite" aria-atomic="true">
-    <div>Original<i aria-hidden="true" style="--rate:44.7%"></i><b>44.7%</b></div>
-    <div>Restored<i aria-hidden="true" style="--rate:16.9%"></i><b>16.9%</b></div>
-    <div>Blended<i aria-hidden="true" style="--rate:16.3%"></i><b>16.3%</b></div>
-  </div>
+  <figure class="spectra" data-state="restore" aria-labelledby="spectra-title">
+    <h3 id="spectra-title">Four seconds of the same utterance</h3>
+    <div class="sound-row">
+      <span>Original throat recording</span>
+      <div class="spectrum original" aria-hidden="true"></div>
+    </div>
+    <div class="sound-row">
+      <span class="comparison-name" aria-live="polite">Restored speech</span>
+      <div class="spectrum comparison" aria-hidden="true"></div>
+    </div>
+    <div class="time-scale" aria-hidden="true"><span>0</span><span>1</span><span>2</span><span>3</span><span>4s</span></div>
+    <div class="compare-controls" role="group" aria-label="Change the lower plot" hidden>
+      <button type="button" data-kind="restore" data-title="Restored speech" aria-pressed="true">Restored</button>
+      <button type="button" data-kind="blend" data-title="Restored and enhanced speech blended" aria-pressed="false">Blended</button>
+      <button type="button" data-kind="reference" data-title="Simultaneous standard microphone recording" aria-pressed="false">Standard mic</button>
+    </div>
+    <figcaption>Higher positions show higher frequencies. Brighter colors show stronger sound. Compare the area above the dashed 4 kHz line, which is dark in the original.
+      <a href="https://github.com/kasugayuji0716-art/bone-conduction-research/blob/main/results/figures/spectrogram_gen_fusion_wide.png" target="_blank" rel="noopener noreferrer">Full figure<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </figcaption>
+  </figure>
+</section>
 
-  <figcaption>I compared 1,000 Korean utterances from the TAPS dataset. A lower percentage means fewer transcription errors.</figcaption>
-</figure>
-<p>I used a generative model trained on throat microphone recordings to restore the speech. All nine speech recognition models made fewer errors on the restored audio. Blending it with the output of a speech enhancement model increased errors for some of the recognizers.</p>
-<details>
-  <summary>Experimental setup and scoring</summary>
-  <p>I compared three versions of the same recordings from ten speakers. The first was the original recording. The second combined four outputs from the generative model. The third blended the restored speech with the output of a speech enhancement model. To calculate the character error rate, I added up the character substitutions, deletions and insertions and divided by the number of characters in the reference transcript. I capped the rate at 100% for each utterance before averaging.</p>
-  <p>I used Whisper-small to train the enhancement model. Zipformer omits spaces, which raises its error rate because this evaluation counts spaces. Compare the three methods within each recognition model.</p>
-</details>
-<a class="text-link" href="https://github.com/kasugayuji0716-art/bone-conduction-research" target="_blank" rel="noopener noreferrer">View the research code<svg aria-hidden="true"><use href="#arrow"/></svg></a>    </div>
+<section class="findings" aria-labelledby="results-title">
+  <div class="study-summary" data-reveal>
+    <h2 id="results-title">Does it help every recognizer?</h2>
+    <p>I compared 1,000 Korean utterances from TAPS, 100 each from ten speakers held out of training and tuning.</p>
+    <div class="observations">
+      <div><b>9<small> / 9</small></b><p>Restoration reduced character error rates for every recognizer tested.</p></div>
+      <div><b>6<small> / 9</small></b><p>Adding speech enhancement reduced errors in six models and increased them in three.</p></div>
+    </div>
+  </div>
+  <figure class="experiment">
+    <div class="chart-head">
+      <h3>Character error rate</h3>
+      <select aria-label="Choose a speech recognition model">
+        <option value="44.7,16.9,16.3">Whisper-small</option>
+        <option value="65.5,20.5,20.1">Whisper-base</option>
+        <option value="33.7,15.0,14.4">Whisper-medium</option>
+        <option value="25.7,13.1,12.5">Whisper-large-v3-turbo</option>
+        <option value="13.8,10.0,9.2">FT Whisper</option>
+        <option value="24.3,9.7,9.4">Qwen3-ASR-1.7B</option>
+        <option value="58.4,16.1,16.3">XLSR</option>
+        <option value="49.7,28.4,28.5">MMS-1B</option>
+        <option value="99.7,43.3,48.3">Zipformer</option>
+      </select>
+    </div>
+    <div class="measures">
+      <div>Original<i aria-hidden="true" style="--rate:44.7%"></i><b>44.7%</b></div>
+      <div>Restored<i aria-hidden="true" style="--rate:16.9%"></i><b>16.9%</b></div>
+      <div>Blended<i aria-hidden="true" style="--rate:16.3%"></i><b>16.3%</b></div>
+    </div>
+    <output class="delta" aria-live="polite" aria-atomic="true">Restoration cut the error rate by 27.8 percentage points. Blending cut it by another 0.6.</output>
+    <figcaption>Lower is better. Compare the three methods within each model.</figcaption>
+  </figure>
+</section>
+
+<section class="research-notes" aria-labelledby="procedure">
+  <h2 id="procedure">How I designed the experiment</h2>
+  <div class="method-notes" data-reveal>
+    <article>
+      <h3>Two recordings of one voice</h3>
+      <p>I paired recordings captured simultaneously by throat and standard microphones. I adapted a pretrained model to reconstruct the standard recording from the throat signal.</p>
+    </article>
+    <article>
+      <h3>Combining four generations</h3>
+      <p>The same input can yield different reconstructions. For each utterance, I averaged the amplitudes of four generations at each frequency before transcription.</p>
+    </article>
+  </div>
+  <details class="all-rates">
+    <summary>See results for all nine models</summary>
+    <table>
+      <caption>Character error rates on the TAPS test set. Bold marks the lowest value in each row.</caption>
+      <thead><tr><th scope="col">Model</th><th scope="col">Original</th><th scope="col">Restored</th><th scope="col">Blended</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Whisper-small</th><td>44.7%</td><td>16.9%</td><td><strong>16.3%</strong></td></tr>
+        <tr><th scope="row">Whisper-base</th><td>65.5%</td><td>20.5%</td><td><strong>20.1%</strong></td></tr>
+        <tr><th scope="row">Whisper-medium</th><td>33.7%</td><td>15.0%</td><td><strong>14.4%</strong></td></tr>
+        <tr><th scope="row">Whisper-large-v3-turbo</th><td>25.7%</td><td>13.1%</td><td><strong>12.5%</strong></td></tr>
+        <tr><th scope="row">FT Whisper</th><td>13.8%</td><td>10.0%</td><td><strong>9.2%</strong></td></tr>
+        <tr><th scope="row">Qwen3-ASR-1.7B</th><td>24.3%</td><td>9.7%</td><td><strong>9.4%</strong></td></tr>
+        <tr><th scope="row">XLSR</th><td>58.4%</td><td><strong>16.1%</strong></td><td>16.3%</td></tr>
+        <tr><th scope="row">MMS-1B</th><td>49.7%</td><td><strong>28.4%</strong></td><td>28.5%</td></tr>
+        <tr><th scope="row">Zipformer</th><td>99.7%</td><td><strong>43.3%</strong></td><td>48.3%</td></tr>
+      </tbody>
+    </table>
+  </details>
+  <details class="scoring">
+    <summary>Enhancement and scoring details</summary>
+    <p>For the blended condition, I averaged the amplitudes of the restored speech and the output of a separate enhancement model trained to reduce recognition errors in Whisper-small.</p>
+    <p>Character error rate counts substitutions, deletions and insertions divided by the reference length. I removed punctuation, counted spaces, capped each utterance at 100% and averaged the results. This penalizes Zipformer because it omits spaces.</p>
+    <p>I considered test results from multiple models when deciding to include blending, so the comparison is exploratory.</p>
+  </details>
+  <div class="profile-links">
+    <a class="text-link" href="https://github.com/kasugayuji0716-art/bone-conduction-research/blob/main/results/paper_asj7_short/main.pdf" target="_blank" rel="noopener noreferrer">Research paper (Japanese PDF)<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="text-link" href="https://github.com/kasugayuji0716-art/bone-conduction-research" target="_blank" rel="noopener noreferrer">Research code on GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </div>
+</section>    </div>
     <nav class="paging" aria-label="Other sections">
       <a class="previous-topic" rel="prev" href="/en/engineer/">
         <svg aria-hidden="true"><use href="#chevron"/></svg>Engineering<i class="art engineer" aria-hidden="true"></i>

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fdfdfc">
   <title>自己紹介 | 春日裕次</title>
-  <meta name="description" content="春日裕次の略歴">
+  <meta name="description" content="春日裕次の仕事と大学での活動">
   <link rel="canonical" href="https://yujikasuga.com/about/">
   <link rel="alternate" hreflang="ja" href="https://yujikasuga.com/about/">
   <link rel="alternate" hreflang="en" href="https://yujikasuga.com/en/about/">
@@ -14,25 +14,29 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://yujikasuga.com/about/">
   <meta property="og:title" content="自己紹介 | 春日裕次">
-  <meta property="og:description" content="春日裕次の略歴">
+  <meta property="og:description" content="春日裕次の仕事と大学での活動">
   <meta property="og:image" content="https://yujikasuga.com/assets/portfolio.jpg?v=59f602d23494">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="春日裕次のポートフォリオ">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/yk.svg">
-  <link rel="preload" as="image" href="/assets/objects.webp">
-  <link rel="stylesheet" href="/style.css?v=664fe287098d">
+  <link rel="preload" as="image" href="/assets/objects-small.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="/assets/objects.webp" media="(width > 760px)">
+  <link rel="stylesheet" href="/style.css?v=5cd8cb0f2c5b">
   <noscript>
     <style>
-      .controls, .start-film, .jump, .copy { display: none !important }
+      .controls, .start-film, .jump, .copy, .chart-head select { display: none !important }
+      .chart-head h3::after { content: " · Whisper-small" }
       @media (max-width:760px) {
         [data-view="cards"] .deck { display: grid; height: auto; justify-items: center; gap: 22px }
         [data-view="cards"] .deck .topic { position: relative; left: auto; visibility: visible; opacity: 1; transform: none }
       }
     </style>
   </noscript>
-  <script src="/app.js?v=1708975f1f6d" defer></script>
+  <script src="/app.js?v=34b3661df888" defer></script>
+  <script src="/assets/vendor/gsap-3.15.1.min.js" defer></script>
+  <script src="/motion.js?v=269ed14dd5c1" defer></script>
 </head>
 <body class="subpage about">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -99,31 +103,104 @@
       </div>
     </header>
     <div class="detail-body">
-<h2>春日 裕次 <small lang="en">Yuji Kasuga</small></h2>
-<p>AIを活用するフルスタックエンジニアです。人が操作する管理画面から、裏側で動く自動化ツール、データベースまでをつないでいます。複数のツールが連携するとき、どの処理がどのデータを必要とするかを整理し、システムを設計しています。</p>
-<h3 class="bio-heading">略歴</h3>
-<dl class="bio">
+<section class="profile" aria-labelledby="my-name">
+  <div class="identity" data-reveal>
+    <h2 id="my-name">春日 裕次 <small lang="en">Yuji Kasuga</small></h2>
+    <p class="role">AIを活用するフルスタックエンジニア</p>
+    <p>業務で使うAIツールを開発し、処理の進み具合がわかる管理画面とつないでいます。Web制作では、依頼内容の整理や画面のチェックを自動化しています。</p>
+    <p>大学では、喉の振動から声を復元する研究に取り組みました。ほかに、バンドでの作詞・作曲や、VRゲームの制作もしています。</p>
+    <div class="profile-links">
+      <a class="text-link" href="/engineer/">開発経験と設計例<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="text-link" href="https://github.com/kasugayuji0716-art" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <section class="snapshots" aria-label="作品のアルバム">
+    <div class="prints">
+      <a href="/music/" class="print" data-position="0" >
+        <div class="print-picture music">
+          <img src="/assets/overfit-mv.jpg" width="1440" height="1080" alt="" draggable="false">
+        </div>
+        <span>「オーバーフィット」MVより<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a href="/games/" class="print" data-position="1" inert>
+        <div class="print-picture games">
+          <img src="/assets/vr.jpg" width="1080" height="1080" alt="" draggable="false" decoding="async">
+        </div>
+        <span>Unityで制作したVR弓矢ゲーム<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a href="/research/" class="print" data-position="2" inert>
+        <div class="print-picture research">
+          <svg viewBox="0 0 190 162" role="img" aria-label="喉マイクを首の前側に当て、発話による振動を拾う様子の模式図">
+    <circle cx="84" cy="81" r="75" fill="#ddf7ec"/>
+    <g stroke="#173b36" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M22 141q6-13 25-17l12-5 1-24C45 85 36 65 40 45 45 17 75 6 101 18c13 6 20 19 21 35l-2 8 11 15q2 4-9 6l-1 5-6 2 5 3-3 5c1 10-5 12-19 10l-1 17 14 5q16 4 21 12" fill="white"/>
+      <path d="M56 95C42 86 31 62 35 42 40 18 64 8 87 10c13 0 27 5 30 12 9 1 14 13 7 23l-20-10q-4 15-17 22l-1 17-6-1c-1-13-15-14-15-3 0 9 7 12 11 12l-2 7-13 9Z" fill="#34685a"/>
+      <path d="M72 69q4 0 4 6m27-13 8-1m-6-8 8-1m-15 55-12-4" fill="none"/>
+      <path d="m47 124 35 15 27-11q21 5 23 13c-32 20-80 20-110 0q3-11 25-17Z" fill="#89dfbc"/>
+      <path d="m59 109 41 5-1 9-40-5Z" fill="#356e60"/>
+      <circle cx="96" cy="119" r="11" fill="#ffef94"/>
+      <circle cx="96" cy="119" r="5" fill="#ffd34d"/>
+      <path d="M94 130q-3 13 7 23" fill="none"/>
+    </g>
+    <circle class="pulse" cx="96" cy="119" r="17" fill="none" stroke="#0e966d" stroke-width="1.8"/>
+    <path d="M115 119h6l4-10 4 19 4-33 5 46 5-36 4 24 4-16 3 6h8l3-10 3 16 3-6h12" fill="none" stroke="#12805f" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+  </svg>
+
+        </div>
+        <span>喉マイクの音声認識<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+      <a href="/engineer/#projects" class="print" data-position="3" inert>
+        <div class="print-picture engineer">
+          <img src="/assets/portfolio.jpg?v=59f602d23494" width="1200" height="630" alt="" draggable="false" decoding="async">
+        </div>
+        <span>日英で制作したポートフォリオ<svg aria-hidden="true"><use href="#arrow"/></svg></span>
+      </a>
+    </div>
+    <div class="print-controls" hidden>
+      <button type="button" aria-label="前の作品"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      <output aria-live="polite"><b>01</b> / 04<span class="sr-only"></span></output>
+      <button type="button" aria-label="次の作品"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+    </div>
+  </section>
+</section>
+<section class="biography" aria-labelledby="journey">
   <div>
-    <dt><time datetime="2023-04">2023年4月</time></dt>
-    <dd><strong>明治大学総合数理学部<span>先端メディアサイエンス学科</span></strong>に入学。卒業研究では、<a href="/research/">喉マイクを使った音声認識</a>に取り組みました。</dd>
+    <h2 id="journey">これまでの歩み</h2>
+    <dl class="bio">
+      <div>
+        <dt><time datetime="2023-04">2023年4月</time></dt>
+        <dd>
+          <strong>明治大学総合数理学部<span class="department">先端メディアサイエンス学科</span></strong>
+          入学。卒業研究では<a href="/research/">喉マイクの音声認識</a>をテーマに、9種類の音声認識モデルを比較しました。
+        </dd>
+      </div>
+      <div>
+        <dt><time datetime="2024-08">2024年8月</time></dt>
+        <dd><strong>明治大学オープンキャンパス</strong>
+          宮下研究室の展示で、Unityで制作した<a href="/games/">VR弓矢ゲーム</a>を来場者に体験していただきました。
+        </dd>
+      </div>
+      <div id="internship">
+        <dt><time datetime="2026-04">2026年4月</time></dt>
+        <dd><strong>株式会社プロパゲート <small>インターン継続中</small></strong>
+          Supabaseを使い、管理画面と<a href="/engineer/">AIツール</a>の間でデータを受け渡す仕組みを設計しています。
+        </dd>
+      </div>
+      <div>
+        <dt><time datetime="2026-10">2026年10月</time></dt>
+        <dd><strong>第142回明大祭公式テーマソング</strong>
+          作詞・作曲を担当したSparkyの<a href="/music/">「オーバーフィット」</a>のミュージックビデオが公開されました。
+        </dd>
+      </div>
+    </dl>
   </div>
-  <div>
-    <dt><time datetime="2024-08">2024年8月</time></dt>
-    <dd>明治大学のオープンキャンパスで、Unityで制作した<a href="/games/">VR弓矢ゲーム</a>を展示しました。</dd>
-  </div>
-  <div id="internship">
-    <dt><time datetime="2026-04">2026年4月</time></dt>
-    <dd><strong>株式会社プロパゲート</strong>でインターンを開始。現在も勤務しています。</dd>
-  </div>
-  <div>
-    <dt><time datetime="2026-10">2026年10月</time></dt>
-    <dd>作詞・作曲を担当した第142回明大祭公式テーマソング<a href="/music/">「オーバーフィット」</a>のMVが公開されました。</dd>
-  </div>
-</dl>
-<div class="profile-links">
-  <a class="text-link" href="/engineer/">開発経験と設計例を見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-  <a class="text-link" href="/contact/">採用・開発のご相談<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-</div>    </div>
+  <aside class="next-role" data-reveal>
+    <h2>これから目指す仕事</h2>
+    <p>フォワードデプロイドエンジニア、またはAIエンジニアとして、現場の人と一緒に仕事の流れを見直したいです。</p>
+    <p>どこをAIに任せ、どこで人が確かめるか。そこから考えて、設計、実装、本番公開まで一貫して手がけたいです。</p>
+    <a class="text-link" href="/contact/">採用・開発のご相談<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </aside>
+</section>    </div>
     <nav class="paging" aria-label="ほかの項目">
       <a class="previous-topic" rel="prev" href="/games/">
         <svg aria-hidden="true"><use href="#chevron"/></svg>ゲーム制作<i class="art games" aria-hidden="true"></i>

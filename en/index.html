@@ -21,11 +21,13 @@
   <meta property="og:image:alt" content="Yuji Kasuga’s portfolio">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/yk.svg">
-  <link rel="preload" as="image" href="/assets/objects.webp">
-  <link rel="stylesheet" href="/style.css?v=664fe287098d">
+  <link rel="preload" as="image" href="/assets/objects-small.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="/assets/objects.webp" media="(width > 760px)">
+  <link rel="stylesheet" href="/style.css?v=5cd8cb0f2c5b">
   <noscript>
     <style>
-      .controls, .start-film, .jump, .copy { display: none !important }
+      .controls, .start-film, .jump, .copy, .chart-head select { display: none !important }
+      .chart-head h3::after { content: " · Whisper-small" }
       @media (max-width:760px) {
         [data-view="cards"] .deck { display: grid; height: auto; justify-items: center; gap: 22px }
         [data-view="cards"] .deck .topic { position: relative; left: auto; visibility: visible; opacity: 1; transform: none }
@@ -38,13 +40,13 @@
       location.replace('/en/' + legacy + '/');
     }
     try {
-      if (!sessionStorage.getItem('yk-greeting') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (!matchMedia('(max-width: 760px)').matches && !sessionStorage.getItem('yk-greeting') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         sessionStorage.setItem('yk-greeting', 'seen');
         document.documentElement.classList.add('welcome');
       }
     } catch {}
   </script>
-  <script src="/app.js?v=1708975f1f6d" defer></script>
+  <script src="/app.js?v=34b3661df888" defer></script>
 </head>
 <body class="home">
   <div class="curtain" aria-hidden="true">
@@ -124,7 +126,7 @@
           <span class="number">01</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
           <span class="art" aria-hidden="true"></span>
           <span class="title">About</span>
-          <span class="caption">My background and experience</span>
+          <span class="caption">My background, work and interests</span>
         </a>
         <a class="topic music" href="/en/music/" data-key="music" data-place="-1">
           <span class="number">02</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
@@ -142,7 +144,7 @@
           <span class="number">04</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
           <span class="art" aria-hidden="true"></span>
           <span class="title">Research</span>
-          <span class="caption">Speech recognition with a throat microphone</span>
+          <span class="caption">Restoring throat microphone audio for speech recognition</span>
         </a>
         <a class="topic games" href="/en/games/" data-key="games" data-place="2">
           <span class="number">05</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>

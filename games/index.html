@@ -21,18 +21,22 @@
   <meta property="og:image:alt" content="春日裕次のポートフォリオ">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/yk.svg">
-  <link rel="preload" as="image" href="/assets/objects.webp">
-  <link rel="stylesheet" href="/style.css?v=664fe287098d">
+  <link rel="preload" as="image" href="/assets/objects-small.webp" media="(max-width: 760px)">
+  <link rel="preload" as="image" href="/assets/objects.webp" media="(width > 760px)">
+  <link rel="stylesheet" href="/style.css?v=5cd8cb0f2c5b">
   <noscript>
     <style>
-      .controls, .start-film, .jump, .copy { display: none !important }
+      .controls, .start-film, .jump, .copy, .chart-head select { display: none !important }
+      .chart-head h3::after { content: " · Whisper-small" }
       @media (max-width:760px) {
         [data-view="cards"] .deck { display: grid; height: auto; justify-items: center; gap: 22px }
         [data-view="cards"] .deck .topic { position: relative; left: auto; visibility: visible; opacity: 1; transform: none }
       }
     </style>
   </noscript>
-  <script src="/app.js?v=1708975f1f6d" defer></script>
+  <script src="/app.js?v=34b3661df888" defer></script>
+  <script src="/assets/vendor/gsap-3.15.1.min.js" defer></script>
+  <script src="/motion.js?v=269ed14dd5c1" defer></script>
 </head>
 <body class="subpage games">
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
