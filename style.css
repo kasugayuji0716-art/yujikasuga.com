@@ -234,8 +234,6 @@ h2 { font-size: 24px; letter-spacing: -.03em; line-height: 1.45; font-weight: 65
 h2 small { font-size: 16px; font-weight: 450; margin-left: 10px; letter-spacing: .01em; color: #616166 }
 .detail-body p { margin-top: 14px }
 .detail-body article + article { margin-top: 27px; padding-top: 28px; border-top: 1px solid var(--line) }
-.project h2 { font-size: 29px; letter-spacing: -.045em }
-.project p { margin-top: 8px }
 details { margin-top: 15px }
 summary, .text-link {
   display: inline-flex;
@@ -352,7 +350,6 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .detail-body { font-size: 15px }
   .detail-body article + article { margin-top: 20px; padding-top: 20px }
   h2 { font-size: 19px }
-  .project h2 { font-size: 23px }
   details p { font-size: 14px }
   .text-link, summary, .paging a { font-size: 13px }
   .paging a { gap: 3px; min-height: 64px }
@@ -574,13 +571,13 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .games .film { grid-column: 1; grid-row: 3/5 }
   .games .tools { grid-column: 2; align-self: start }
   .games .digest a { font-size: 13px; gap: 10px }
-  .engineer .detail-body { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 46px }
+  .case-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); column-gap: 46px }
   .project { position: relative }
   .engineer .project + .project { margin: 0; padding: 0; border: none }
   .project + .project::before {
     content: ""; position: absolute; top: 4px; bottom: 4px; left: -23px; width: 1px; background: var(--line);
   }
-  .project > p { min-height: 5.7em; text-wrap: pretty }
+  .project > p { text-wrap: pretty }
 }
 @media (max-width: 760px) {
   .bio div { grid-template-columns: 1fr; gap: 3px }
@@ -589,6 +586,58 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .film figcaption { font-size: 11px; gap: 0 4px; margin-top: 6px }
   .digest a { gap: 10px; font-size: 13px; min-height: 54px }
   .digest time { font-size: 12px; padding: 7px 8px }
+}
+
+/* Engineering overview, static examples and public work */
+.experience { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(36px, 6vw, 90px) }
+.experience h2 { font-size: clamp(26px, 2.65vw, 38px); line-height: 1.36; letter-spacing: -.045em }
+.work-date { display: inline-flex; gap: 10px; align-items: center; margin-top: 14px; color: #214acb; font-size: 14px; font-weight: 600 }
+.work-date span { font-variant-numeric: tabular-nums; font-weight: 450 }
+.work-date:hover { text-decoration: underline; text-underline-offset: 4px }
+.experience nav svg { rotate: 135deg }
+.skills { margin: 0 }
+.skills div + div { margin-top: 15px; border-top: 1px solid var(--line); padding-top: 15px }
+.skills dt { font-weight: 650; color: var(--ink); line-height: 1.6; letter-spacing: -.01em }
+.skills dd { margin: 4px 0 0; font-size: .93em; line-height: 1.75 }
+.engineering-section { --space: clamp(30px, 4vw, 54px); margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--line) }
+.engineering-section h2 { font-size: clamp(23px, 2.3vw, 32px) }
+.engineering-section > p { margin-top: 10px; max-width: 53em; color: #56565c; font-size: .94em }
+.case-grid, .public-work { margin-top: 30px }
+.engineering-section h3 { font-size: clamp(19px, 1.65vw, 23px); line-height: 1.5; letter-spacing: -.03em }
+.engineering-section article p { margin-top: 8px; font-size: .95em }
+.project .decision { margin-top: 16px }
+.project .text-link, .public-work .text-link { margin-top: 14px }
+.sample-files { min-width: 0 }
+.sample-files p { font-size: 13px; font-weight: 600 }
+.sample-files pre {
+  margin: 4px 0 14px; background: #f2f4f8; padding: 14px; border-radius: 12px;
+  color: #1c335a; font: 12px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere;
+}
+.sample-files code { font: inherit }
+.public-work { display: flex; align-items: flex-start; gap: clamp(18px, 3vw, 36px) }
+.public-work .art {
+  width: 96px; flex: none; background-color: var(--tone); border-radius: 22px;
+  box-shadow: 0 0 0 11px var(--tone); margin: 11px; filter: none;
+}
+.public-work p { max-width: 53em }
+.public-work .tools { margin-top: 12px }
+.work-contact { width: fit-content; margin-top: 36px; border-radius: 36px; background: #eaf3ff; padding: 6px 6px 6px 22px }
+.work-contact::before { display: none }
+.work-contact span { flex: none }
+@media (max-width: 959px) {
+  .experience { grid-template-columns: 1fr; gap: 26px }
+  .experience h2 { font-size: clamp(23px, 6.6vw, 32px) }
+  .work-date { font-size: 13px; margin-top: 10px }
+  .case-grid, .public-work { margin-top: 22px }
+  .detail-body .project + .project { margin-top: 30px; padding-top: 30px }
+}
+@media (max-width: 650px) {
+  .public-work { display: grid; grid-template-columns: 54px 1fr; gap: 6px 14px; align-items: center }
+  .public-work .art { width: 42px; margin: 6px; box-shadow: 0 0 0 6px var(--tone); border-radius: 10px }
+  .public-work > div { display: contents }
+  .public-work :is(p, ul, .profile-links) { grid-column: 1/-1 }
+  .public-work .profile-links { column-gap: 18px }
+  .work-contact { font-size: 14px }
 }
 
 /* Interactive figures */
@@ -745,9 +794,7 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
 .intro:lang(en) p { letter-spacing: .002em; margin-inline: auto }
 @media (min-width: 960px) {
   @supports (grid-template-rows: subgrid) {
-    .engineer .detail-body { row-gap: 0 }
-    .project { display: grid; grid-row: span 4; grid-template-rows: subgrid; align-items: start }
-    .project > p { min-height: 0 }
+    .project { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-items: start }
     .project .workflow { align-self: stretch }
   }
 }

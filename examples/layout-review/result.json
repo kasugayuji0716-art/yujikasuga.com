@@ -1,0 +1,15 @@
+{
+  "fictional": true,
+  "review_id": "stargazing",
+  "revision": 2,
+  "proposed_order": ["date", "signup", "fee"],
+  "label": "観察会に申し込む",
+  "destination": "registration",
+  "observations": [
+    {"revision": 2, "width_px": 390, "button_bottom_px": 312, "fee_top_px": 308, "gap_px": -4, "meets_gap": false},
+    {"revision": 2, "width_px": 1440, "button_bottom_px": 268, "fee_top_px": 284, "gap_px": 16, "meets_gap": true}
+  ],
+  "missing_widths_px": [],
+  "status": "revise",
+  "note": "スマホで参加費とボタンが4px重なる。余白を調整して両方の幅で再確認する。"
+}

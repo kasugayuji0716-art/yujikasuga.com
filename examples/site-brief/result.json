@@ -1,0 +1,22 @@
+{
+  "fictional": true,
+  "brief_id": "book-fair",
+  "revision": 1,
+  "draft_id": "draft-01",
+  "status": "ready_for_review",
+  "sections": [
+    {
+      "heading": "こもれび古本市",
+      "text": "2030年5月18日 10時〜16時",
+      "sources": ["name", "date", "opens", "closes"]
+    },
+    {
+      "heading": "会場と入場料",
+      "text": "木の葉広場で開催。入場無料です。",
+      "sources": ["venue", "admission_yen"]
+    }
+  ],
+  "questions": [
+    {"field": "rain_policy", "text": "雨の日の開催方針は決まっていますか？"}
+  ]
+}

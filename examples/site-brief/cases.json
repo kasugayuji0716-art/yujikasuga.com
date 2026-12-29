@@ -1,0 +1,35 @@
+[
+  {
+    "case": "free_entry",
+    "replace_facts": {"admission_yen": 0},
+    "expected_status": "ready_for_review",
+    "expect": "入場無料と表示する。"
+  },
+  {
+    "case": "unknown_fee",
+    "replace_facts": {"admission_yen": null},
+    "expected_status": "needs_information",
+    "expect": "無料と書かず、主催者に入場料を確認する。"
+  },
+  {
+    "case": "unknown_venue",
+    "replace_facts": {"venue": null},
+    "expected_status": "needs_information",
+    "expect": "会場名を推測せず、会場の確認を求める。"
+  },
+  {
+    "case": "unknown_rain_policy",
+    "replace_facts": {"rain_policy": null},
+    "expected_status": "ready_for_review",
+    "expect": "雨天に関する記載は省き、確認事項に残す。"
+  },
+  {
+    "case": "fee_changed_after_draft",
+    "replace_facts": {"admission_yen": 300},
+    "current_revision": 2,
+    "draft_id": "draft-01",
+    "draft_revision": 1,
+    "expected_status": "outdated",
+    "expect": "無料と書いた第1版の案を承認対象から外し、300円に変更した第2版で作り直す。"
+  }
+]

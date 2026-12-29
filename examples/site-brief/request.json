@@ -1,0 +1,15 @@
+{
+  "fictional": true,
+  "brief_id": "book-fair",
+  "revision": 1,
+  "brief": "初めて来る人が古本市の日時、会場、入場料をすぐ確認できるようにしたい。",
+  "facts": {
+    "name": "こもれび古本市",
+    "date": "2030-05-18",
+    "opens": "10:00",
+    "closes": "16:00",
+    "venue": "木の葉広場",
+    "admission_yen": 0,
+    "rain_policy": null
+  }
+}

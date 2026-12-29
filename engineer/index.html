@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fdfdfc">
   <title>エンジニア | 春日裕次</title>
-  <meta name="description" content="webcreate-bot-v3 / auto-polish-v2">
+  <meta name="description" content="AIツール開発・システム連携・依存関係の設計">
   <link rel="canonical" href="https://yujikasuga.com/engineer/">
   <link rel="alternate" hreflang="ja" href="https://yujikasuga.com/engineer/">
   <link rel="alternate" hreflang="en" href="https://yujikasuga.com/en/engineer/">
@@ -14,15 +14,15 @@
   <meta property="og:locale" content="ja_JP">
   <meta property="og:url" content="https://yujikasuga.com/engineer/">
   <meta property="og:title" content="エンジニア | 春日裕次">
-  <meta property="og:description" content="webcreate-bot-v3 / auto-polish-v2">
-  <meta property="og:image" content="https://yujikasuga.com/assets/portfolio.jpg?v=dd58845fa331">
+  <meta property="og:description" content="AIツール開発・システム連携・依存関係の設計">
+  <meta property="og:image" content="https://yujikasuga.com/assets/portfolio.jpg?v=59f602d23494">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="春日裕次のポートフォリオ">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="/assets/yk.svg">
   <link rel="preload" as="image" href="/assets/objects.webp">
-  <link rel="stylesheet" href="/style.css?v=000a15d22296">
+  <link rel="stylesheet" href="/style.css?v=664fe287098d">
   <noscript>
     <style>
       .controls, .start-film, .jump, .copy { display: none !important }
@@ -99,12 +99,43 @@
       </div>
     </header>
     <div class="detail-body">
-<article class="project">
-  <h2>webcreate-bot-v3</h2>
-  <p>制作依頼をもとに、Next.jsでWebサイトをつくります。ページの生成から表示の確認、修正、公開までを自動化しました。</p>
-  <figure class="workflow" aria-label="Webサイトを制作する4つの工程">
+
+<section class="experience" aria-labelledby="specialty">
+  <div>
+    <h2 id="specialty">AIを活用する<br>フルスタックエンジニア</h2>
+    <a class="work-date" href="/about/#internship">インターン <span>2026年4月〜現在</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <p>管理画面、AIを使ったバックエンド、データベースをつなぎ、日々の仕事を自動化するツールを開発しています。</p>
+    <nav class="profile-links" aria-label="このページの目次">
+      <a class="text-link" href="#samples">設計例<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <a class="text-link" href="#projects">公開プロジェクト<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </nav>
+  </div>
+  <dl class="skills">
+    <div>
+      <dt>システム連携・依存関係の設計</dt>
+      <dd>Supabaseを使い、管理コンソールと複数のツールを連携させています。各ツールが更新するデータと、次の処理を始める条件を設計します。</dd>
+    </div>
+    <div>
+      <dt>AIツール開発・業務自動化</dt>
+      <dd>PythonでAIを使ったツールを開発。依頼文からのWebページ作成や、コメントに基づく修正を自動化しています。</dd>
+    </div>
+    <div>
+      <dt>画面実装・テスト・公開</dt>
+      <dd>Next.jsで画面を実装し、PlaywrightでPCとスマホの表示を確認します。公開にはVercelを使っています。</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="engineering-section" id="samples" aria-labelledby="sample-title">
+  <h2 id="sample-title">業務ツールの設計例</h2>
+  <p>架空の依頼をもとに、個人で作成した仕様書と入出力例です。各工程を選ぶと、データの受け渡しや判断の基準を読めます。処理の実行や外部サービスへの接続はありません。</p>
+  <div class="case-grid">
+    <article class="project" id="site-brief">
+  <h3>古本市の案内ページ</h3>
+  <p>主催者が入力した情報からAIが案内文を作ります。入場料が0円なら「無料」と書き、未入力なら主催者に確認します。</p>
+  <figure class="workflow" aria-label="古本市の案内ページ">
     <div class="stages">
-      <button type="button" aria-pressed="true" data-note="依頼文から、サイトの目的や必要なページを読み取ります。">
+      <button type="button" aria-pressed="true" data-note="管理画面で、主催者の要望と日時・会場・入場料などの確定情報を分けて受け取ります。">
         <svg viewBox="0 0 80 68" aria-hidden="true">
           <g transform="rotate(-8 40 34)">
             <rect x="21" y="10" width="40" height="52" rx="5" class="tint"/>
@@ -116,9 +147,9 @@
           <path class="solid" d="m48 51 17-24 6 4-17 24-9 5z"/><path d="m48 51 6 4m7-23 6 4"/>
         </svg>
 
-        制作依頼
+        依頼
       </button>
-      <button type="button" aria-pressed="false" data-note="サイトの構成に沿って、Next.jsで各ページのコードを生成します。">
+      <button type="button" aria-pressed="false" data-note="AIが案内文を組み立てます。日時や入場料の記載には、根拠となる入力項目をひも付けます。">
         <svg viewBox="0 0 80 68" aria-hidden="true">
           <rect x="10" y="15" width="57" height="43" rx="5" class="tint"/>
           <rect x="14" y="10" width="57" height="44" rx="5"/>
@@ -129,9 +160,9 @@
           <path d="M62 2q1 10 10 11-9 1-10 11-2-10-11-11Q60 12 62 2Z" class="solid"/>
         </svg>
 
-        サイト生成
+        下書き
       </button>
-      <button type="button" aria-pressed="false" data-note="ビルドと画面表示を確認。問題があればコードを修正し、もう一度検証します。">
+      <button type="button" aria-pressed="false" data-note="入場料は0円なので「無料」。雨天対応は未定のため本文に載せず、確認事項に残します。">
         <svg viewBox="0 0 80 68" aria-hidden="true">
           <rect x="10" y="10" width="47" height="42" rx="5"/>
           <path d="M10 20h47m-40-5h1m5 0h1m-6 13h11m-11 7h7m-7 7h10"/>
@@ -140,9 +171,9 @@
           <path class="accent" stroke-width="3.5" d="m39 34 5 5 9-10"/>
         </svg>
 
-        検証・修正
+        照合
       </button>
-      <button type="button" aria-pressed="false" data-note="Vercelに公開し、発行されたURLでサイトが開くことまで確かめます。">
+      <button type="button" aria-pressed="false" data-note="確認者が承認できるのは、最新の入力と同じ版の下書きだけです。">
         <svg viewBox="0 0 80 68" aria-hidden="true">
           <circle cx="37" cy="34" r="25" class="tint"/>
           <ellipse cx="37" cy="34" rx="12" ry="25"/>
@@ -151,23 +182,66 @@
           <path d="M58 54V40m-6 6 6-6 6 6" fill="none" stroke="white" stroke-width="3"/>
         </svg>
 
-        公開
+        承認待ち
       </button>
     </div>
-    <figcaption aria-live="polite"><b>01</b><span>依頼文から、サイトの目的や必要なページを読み取ります。</span></figcaption>
+    <figcaption aria-live="polite"><b>01</b><span>管理画面で、主催者の要望と日時・会場・入場料などの確定情報を分けて受け取ります。</span></figcaption>
   </figure>
-  <details>
-    <summary>検証と修正を繰り返す仕組み</summary>
-    <p>サイトの生成方法、検証する項目、問題を直す方針をそれぞれ組み替えられる設計です。検証で見つけた問題を次の修正に引き継ぎ、修正後に改めてサイトを検証します。</p>
-    <ul class="tools" aria-label="使用技術"><li>Python</li><li>Next.js</li><li>Playwright</li><li>Vercel</li></ul>
-  </details>
+  <p class="decision">下書き後に入場料が300円に変わったら、古い案を承認対象から外します。入力の版を記録することで、「無料」のまま公開するミスを防ぎます。</p>
+  <footer>
+    <details class="sample-files">
+      <summary>入出力例を見る<span class="sr-only"> / 古本市の案内ページ</span></summary>
+      <p>入力 · request.json</p>
+      <pre lang="ja"><code>{
+  &#34;fictional&#34;: true,
+  &#34;brief_id&#34;: &#34;book-fair&#34;,
+  &#34;revision&#34;: 1,
+  &#34;brief&#34;: &#34;初めて来る人が古本市の日時、会場、入場料をすぐ確認できるようにしたい。&#34;,
+  &#34;facts&#34;: {
+    &#34;name&#34;: &#34;こもれび古本市&#34;,
+    &#34;date&#34;: &#34;2030-05-18&#34;,
+    &#34;opens&#34;: &#34;10:00&#34;,
+    &#34;closes&#34;: &#34;16:00&#34;,
+    &#34;venue&#34;: &#34;木の葉広場&#34;,
+    &#34;admission_yen&#34;: 0,
+    &#34;rain_policy&#34;: null
+  }
+}</code></pre>
+      <p>出力例 · result.json</p>
+      <pre lang="ja"><code>{
+  &#34;fictional&#34;: true,
+  &#34;brief_id&#34;: &#34;book-fair&#34;,
+  &#34;revision&#34;: 1,
+  &#34;draft_id&#34;: &#34;draft-01&#34;,
+  &#34;status&#34;: &#34;ready_for_review&#34;,
+  &#34;sections&#34;: [
+    {
+      &#34;heading&#34;: &#34;こもれび古本市&#34;,
+      &#34;text&#34;: &#34;2030年5月18日 10時〜16時&#34;,
+      &#34;sources&#34;: [&#34;name&#34;, &#34;date&#34;, &#34;opens&#34;, &#34;closes&#34;]
+    },
+    {
+      &#34;heading&#34;: &#34;会場と入場料&#34;,
+      &#34;text&#34;: &#34;木の葉広場で開催。入場無料です。&#34;,
+      &#34;sources&#34;: [&#34;venue&#34;, &#34;admission_yen&#34;]
+    }
+  ],
+  &#34;questions&#34;: [
+    {&#34;field&#34;: &#34;rain_policy&#34;, &#34;text&#34;: &#34;雨の日の開催方針は決まっていますか？&#34;}
+  ]
+}</code></pre>
+    </details>
+    <a class="text-link" href="https://github.com/kasugayuji0716-art/yujikasuga.com/tree/gh-pages/examples/site-brief" target="_blank" rel="noopener noreferrer">GitHubで仕様書を読む<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+
+  </footer>
 </article>
-<article class="project">
-  <h2>auto-polish-v2</h2>
-  <p>Webページに残されたコメントや添付画像から、AIが修正箇所を読み取ります。コードを書き換えたあと、別のAIが画面を見比べて仕上がりを確認します。</p>
-  <figure class="workflow polish" aria-label="既存サイトを修正する4つの工程">
+
+    <article class="project" id="layout-review">
+  <h3>星空観察会の申込ボタン</h3>
+  <p>申込ボタンを開催日のすぐ下に移す依頼です。移動後も参加費が読めるか、PCとスマホの両方で確認します。</p>
+  <figure class="workflow polish" aria-label="星空観察会の申込ボタン">
     <div class="stages">
-      <button type="button" aria-pressed="true" data-note="ページ上のコメントと添付画像をもとに、どこをどう直すか読み取ります。">
+      <button type="button" aria-pressed="true" data-note="申込ボタンの位置だけを変えます。ボタンの文言とリンク先は維持する条件です。">
         <svg viewBox="0 0 80 68" aria-hidden="true">
           <rect x="9" y="16" width="51" height="40" rx="5"/>
           <path d="M9 26h51m-44-5h1m5 0h1m-6 15h13m-13 7h9"/>
@@ -176,9 +250,9 @@
           <path class="solid" d="m48 44 18 6-7 3 4 8-5 2-4-8-5 5z"/>
         </svg>
 
-        修正依頼
+        依頼
       </button>
-      <button type="button" aria-pressed="false" data-note="指示に関係するコードを探し、AIが該当箇所を書き換えます。">
+      <button type="button" aria-pressed="false" data-note="表示順を「開催日、申込ボタン、参加費」に変更。ボタンと参加費の間には8px以上の余白が必要です。">
         <svg viewBox="0 0 80 68" aria-hidden="true">
           <rect x="9" y="13" width="55" height="43" rx="5"/><path d="M9 23h55m-48-5h1m5 0h1"/>
           <path d="m26 32-8 7 8 7m18-14 8 7-8 7m-6-17-6 20" class="accent" stroke-width="3"/>
@@ -186,9 +260,9 @@
           <path d="m44 54 22-22 6 6-22 22-9 3z" class="solid"/><path d="m44 54 6 6m11-23 6 6"/>
         </svg>
 
-        AIで修正
+        変更案
       </button>
-      <button type="button" aria-pressed="false" data-note="修正前と修正後に、PCとスマホそれぞれの画面を撮影して並べます。">
+      <button type="button" aria-pressed="false" data-note="幅1440pxの画面では余白が16pxあります。幅390pxではボタンが参加費に4px重なっています。">
         <svg viewBox="0 0 80 68" aria-hidden="true">
           <path class="tint" d="M28 45h13l3 13H25z"/><path d="M20 58h28"/>
           <rect x="6" y="10" width="57" height="38" rx="4"/>
@@ -200,7 +274,7 @@
 
         画面比較
       </button>
-      <button type="button" aria-pressed="false" data-note="別のAIが、依頼に沿った修正かどうか、ほかの場所で表示が崩れていないかを判定します。">
+      <button type="button" aria-pressed="false" data-note="スマホ側で少なくとも12px分の調整が必要です。修正後は両方の画面幅で再確認します。">
         <svg viewBox="0 0 80 68" aria-hidden="true">
           <rect x="16" y="7" width="42" height="53" rx="5"/>
           <path d="M24 16h22M24 26h9m-9 8h13m-13 8h8"/>
@@ -209,17 +283,83 @@
           <path d="M64 7v10m-5-5h10" class="accent"/>
         </svg>
 
-        判定
+        再確認
       </button>
     </div>
-    <figcaption aria-live="polite"><b>01</b><span>ページ上のコメントと添付画像をもとに、どこをどう直すか読み取ります。</span></figcaption>
+    <figcaption aria-live="polite"><b>01</b><span>申込ボタンの位置だけを変えます。ボタンの文言とリンク先は維持する条件です。</span></figcaption>
   </figure>
-  <details>
-    <summary>修正結果の確かめ方</summary>
-    <p>既存サイトの修正では、修正するAIと検証するAIの役割を分けました。たとえばボタンの位置を直したときは、指定した位置に移ったかだけでなく、スマホで周囲の文字に重なっていないかも確認できます。</p>
-    <ul class="tools" aria-label="使用技術"><li>Python</li><li>Codex</li><li>Playwright</li><li>Vercel</li></ul>
-  </details>
-</article>    </div>
+  <p class="decision">PCとスマホの確認結果は、同じ版のものだけをまとめます。片方が古い場合は、最新の結果がそろうまで承認を保留します。</p>
+  <footer>
+    <details class="sample-files">
+      <summary>入出力例を見る<span class="sr-only"> / 星空観察会の申込ボタン</span></summary>
+      <p>入力 · request.json</p>
+      <pre lang="ja"><code>{
+  &#34;fictional&#34;: true,
+  &#34;review_id&#34;: &#34;stargazing&#34;,
+  &#34;revision&#34;: 2,
+  &#34;page&#34;: &#34;星空観察会&#34;,
+  &#34;comment&#34;: &#34;申し込みボタンを開催日のすぐ下に移してください。&#34;,
+  &#34;current_order&#34;: [&#34;date&#34;, &#34;fee&#34;, &#34;signup&#34;],
+  &#34;expected_order&#34;: [&#34;date&#34;, &#34;signup&#34;, &#34;fee&#34;],
+  &#34;preserve&#34;: {&#34;label&#34;: &#34;観察会に申し込む&#34;, &#34;destination&#34;: &#34;registration&#34;},
+  &#34;widths_px&#34;: [390, 1440],
+  &#34;minimum_gap_px&#34;: 8
+}</code></pre>
+      <p>出力例 · result.json</p>
+      <pre lang="ja"><code>{
+  &#34;fictional&#34;: true,
+  &#34;review_id&#34;: &#34;stargazing&#34;,
+  &#34;revision&#34;: 2,
+  &#34;proposed_order&#34;: [&#34;date&#34;, &#34;signup&#34;, &#34;fee&#34;],
+  &#34;label&#34;: &#34;観察会に申し込む&#34;,
+  &#34;destination&#34;: &#34;registration&#34;,
+  &#34;observations&#34;: [
+    {&#34;revision&#34;: 2, &#34;width_px&#34;: 390, &#34;button_bottom_px&#34;: 312, &#34;fee_top_px&#34;: 308, &#34;gap_px&#34;: -4, &#34;meets_gap&#34;: false},
+    {&#34;revision&#34;: 2, &#34;width_px&#34;: 1440, &#34;button_bottom_px&#34;: 268, &#34;fee_top_px&#34;: 284, &#34;gap_px&#34;: 16, &#34;meets_gap&#34;: true}
+  ],
+  &#34;missing_widths_px&#34;: [],
+  &#34;status&#34;: &#34;revise&#34;,
+  &#34;note&#34;: &#34;スマホで参加費とボタンが4px重なる。余白を調整して両方の幅で再確認する。&#34;
+}</code></pre>
+    </details>
+    <a class="text-link" href="https://github.com/kasugayuji0716-art/yujikasuga.com/tree/gh-pages/examples/layout-review" target="_blank" rel="noopener noreferrer">GitHubで仕様書を読む<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+
+  </footer>
+</article>
+
+  </div>
+</section>
+
+<section class="engineering-section" id="projects" aria-labelledby="projects-title">
+  <h2 id="projects-title">公開プロジェクト</h2>
+  <article class="public-work">
+    <span class="art research" aria-hidden="true"></span>
+    <div>
+      <h3>喉マイクの音声認識</h3>
+      <p>認識モデルに渡す前に、喉マイクで録音した声を生成モデルで復元しました。同じ1,000発話を使って前処理の効果を比べ、9種類の認識モデルすべてで文字誤り率の低下を確認しました。</p>
+      <ul class="tools"><li>Python</li><li>PyTorch</li><li>Whisper</li></ul>
+      <div class="profile-links">
+        <a class="text-link" href="/research/">実験結果を比較する<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="text-link" href="https://github.com/kasugayuji0716-art/bone-conduction-research" target="_blank" rel="noopener noreferrer">GitHubで研究コードを見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+
+      </div>
+    </div>
+  </article>
+  <article class="public-work">
+    <span class="art engineer" aria-hidden="true"></span>
+    <div>
+      <h3>このポートフォリオ</h3>
+      <p>共通テンプレートから日英各7ページを生成しています。作品ごとにURLを持たせ、言語を切り替えても同じ作品を開けるようにしました。動画の再生位置も同じタブ内で引き継ぎます。</p>
+      <ul class="tools"><li>Python</li><li>Jinja2</li><li>JavaScript</li><li>GitHub Pages</li></ul>
+      <div class="profile-links">
+        <a class="text-link" href="/">ホームを見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="text-link" href="https://github.com/kasugayuji0716-art/yujikasuga.com/tree/gh-pages" target="_blank" rel="noopener noreferrer">GitHubで公開ファイルを見る<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+
+      </div>
+    </div>
+  </article>
+  <a class="contact work-contact" href="/contact/">採用・開発のご相談<span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+</section>    </div>
     <nav class="paging" aria-label="ほかの項目">
       <a class="previous-topic" rel="prev" href="/music/">
         <svg aria-hidden="true"><use href="#chevron"/></svg>音楽制作<i class="art music" aria-hidden="true"></i>

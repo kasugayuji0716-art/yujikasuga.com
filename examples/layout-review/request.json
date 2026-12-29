@@ -1,0 +1,12 @@
+{
+  "fictional": true,
+  "review_id": "stargazing",
+  "revision": 2,
+  "page": "星空観察会",
+  "comment": "申し込みボタンを開催日のすぐ下に移してください。",
+  "current_order": ["date", "fee", "signup"],
+  "expected_order": ["date", "signup", "fee"],
+  "preserve": {"label": "観察会に申し込む", "destination": "registration"},
+  "widths_px": [390, 1440],
+  "minimum_gap_px": 8
+}

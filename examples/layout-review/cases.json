@@ -1,0 +1,17 @@
+[
+  {"case": "mobile_overlap", "gaps_px": {"390": -4, "1440": 16}, "preserved": true, "order_matches": true, "expected_status": "revise"},
+  {"case": "minimum_met", "gaps_px": {"390": 8, "1440": 16}, "preserved": true, "order_matches": true, "expected_status": "ready_for_review"},
+  {"case": "missing_mobile", "gaps_px": {"1440": 16}, "preserved": true, "order_matches": true, "expected_status": "incomplete"},
+  {"case": "destination_changed", "gaps_px": {"390": 12, "1440": 16}, "preserved": false, "order_matches": true, "expected_status": "revise"},
+  {"case": "wrong_order", "gaps_px": {"390": 12, "1440": 16}, "preserved": true, "order_matches": false, "expected_status": "revise"},
+  {
+    "case": "mixed_revisions",
+    "revision": 2,
+    "revision_by_width": {"390": 2, "1440": 1},
+    "gaps_px": {"390": 12, "1440": 16},
+    "preserved": true,
+    "order_matches": true,
+    "expected_status": "incomplete",
+    "missing_widths_px": [1440]
+  }
+]
