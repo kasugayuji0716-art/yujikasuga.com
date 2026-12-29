@@ -51,14 +51,14 @@ svg { width: 1em; height: 1em }
 }
 .contact span { background: var(--ink); color: white; transition: background .25s, transform .4s var(--ease) }
 
-.home { --paper: #fff; background: var(--paper) }
+.home { --paper: #fff; --header-top: clamp(24px, 4.1svh, 60px); background: var(--paper) }
 .home main {
-  --width: clamp(166px, min(19.1vw, 30.9svh), 350px);
+  --width: clamp(155px, min(19.1vw, 28.6svh), 350px);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: clamp(90px, 13.4svh, 205px) 0 max(23px, 4.2svh, env(safe-area-inset-bottom));
+  padding: clamp(92px, 12.1svh, 190px) 0 max(23px, 4.2svh, env(safe-area-inset-bottom));
   overflow: clip;
 }
 .intro { position: relative; text-align: center }
@@ -71,7 +71,7 @@ svg { width: 1em; height: 1em }
   font-weight: 750;
   color: #111112;
 }
-.family-gap { display: inline-block; width: .19em }
+.family-gap { display: inline-block; width: .19em; white-space: pre }
 .rays { position: absolute; width: .54em; height: auto; left: 102%; top: -.18em; color: var(--blue) }
 .signature {
   position: relative;
@@ -82,8 +82,53 @@ svg { width: 1em; height: 1em }
   color: var(--blue);
   overflow: visible;
 }
+.affiliation {
+  width: fit-content;
+  max-width: calc(100vw - 28px);
+  margin: clamp(10px, 1.8svh, 22px) auto 0;
+  font-size: clamp(12px, .93vw, 14px);
+  line-height: 1.5;
+  font-weight: 500;
+  color: #51515b;
+}
+.affiliation-heading, .affiliation-heading span, .programs a {
+  display: flex; align-items: center; justify-content: center;
+}
+.affiliation-heading { gap: .9em; margin-bottom: .32em; font-size: 1.06em }
+.affiliation-heading span { gap: .34em }
+.affiliation-heading svg { font-size: 1.2em }
+.affiliation-heading::before { content: ""; order: 1; width: 3px; height: 3px; border-radius: 50%; background: #a9a8b0 }
+.university { order: 2; color: #272530; font-weight: 620 }
+.university svg { color: #523578; width: 1.28em; height: 1.12em }
+.programs a { gap: .7em; min-height: 1.95em; border-radius: 4px }
+.programs span { text-wrap: balance; overflow-wrap: anywhere }
+.programs span:lang(ja) { word-break: keep-all }
+.programs time {
+  color: #584574; background: #f3eff9; border-radius: 20px; white-space: nowrap;
+  font-size: .88em; font-weight: 550; padding: .18em .68em; font-variant-numeric: tabular-nums;
+}
+.programs a:hover span, .programs a:focus-visible span { color: var(--blue); text-decoration: underline; text-underline-offset: .24em }
+
+@media (min-width: 761px) {
+  .affiliation { display: flex; align-items: center; gap: 1.2em }
+  .affiliation-heading {
+    margin: 0; border-right: 1px solid #e1dfe6; padding-right: 1.2em;
+    flex-direction: column; gap: .26em; align-items: start; white-space: nowrap;
+  }
+  .affiliation-heading::before { display: none }
+  .programs a { justify-content: space-between }
+}
+@media (max-width: 760px) {
+  .affiliation { font-size: clamp(11px, 3.04vw, 13px); margin-top: 12px }
+  .programs a { gap: .5em; min-height: 24px }
+  .programs time { font-size: max(10px,.9em) }
+  .programs:lang(en) { display: grid; gap: 5px }
+  .programs:lang(en) a { display: grid; grid-template-columns: 1fr 10.8em }
+  .programs:lang(en) time { justify-self: end }
+  .programs:lang(en) span { text-align: left; text-wrap: pretty }
+}
 .intro p {
-  margin-top: clamp(14px, 2svh, 35px);
+  margin-top: clamp(10px, 1.6svh, 28px);
   font-size: clamp(15px, min(1.22vw, 2svh), 20px);
   font-weight: 400;
   line-height: 1.86;
@@ -97,7 +142,7 @@ svg { width: 1em; height: 1em }
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  padding-top: clamp(34px, 5.5svh, 100px);
+  padding-top: clamp(24px, 3.6svh, 80px);
 }
 .deck { position: relative; isolation: isolate }
 .about { --tone: #ffdc79; --pos: 0 0; --size: 59% }
@@ -263,10 +308,14 @@ details p { font-size: 15px; color: #56565c }
 .tools li { font-size: 13px; line-height: 1.4; padding: 6px 13px; border-radius: 40px; background: #f3f4f5; color: #42434b }
 .record { display: flex; gap: 24px; align-items: center }
 .record img { width: 22%; height: auto; border-radius: 8px; box-shadow: 0 8px 20px #32241119; transform: rotate(-3deg) }
-.record p { font-size: 15px; line-height: 1.7; margin-top: 8px }
-.record .credit { margin-top: 4px; font-size: 13px; color: #65656a }
+.record .credit { margin-top: 4px; font-size: 13px; line-height: 1.7; color: #65656a }
 figure { margin-top: 24px }
 figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
+.festival-note { grid-column: 1 / -1; margin: 18px 0 0 }
+.festival-note blockquote { margin: 0 }
+.festival-note blockquote p { margin: 0; font-size: clamp(14px, 1.1vw, 15px); line-height: 1.8 }
+.festival-note blockquote p + p { margin-top: .65em }
+.festival-note figcaption { margin-top: 12px }
 .text-link { margin-top: 23px; border-bottom: 1px solid; padding-bottom: 2px }
 .text-link svg { font-size: 17px }
 .paging { display: flex; justify-content: space-between; border-top: 1px solid var(--line); margin-inline: auto }
@@ -286,25 +335,25 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .topic:hover .open { translate: 3px -3px }
 }
 @media (min-width: 761px) {
-  [data-view="cards"] .deck .topic:is(:focus-visible, :hover) {
+  :root:not(.opening) [data-view="cards"] .deck .topic:is(:focus-visible, :hover) {
     z-index: 4;
     transform: translate(calc(var(--place) * 85%), calc(var(--rise) - 9%)) rotate(calc(var(--place) * 2deg)) scale(1.035);
     box-shadow: 0 15px 36px -10px #15132733, inset 0 1px 1px #fff8;
     transition-delay: 0s;
   }
-  [data-view="cards"] .deck .topic:is(:focus-visible, :hover) .art { transform: translate(0, -52%) scale(1.06) rotate(-5deg); filter: drop-shadow(0 15px 11px #26132733) }
-  [data-view="cards"] .deck .topic:is(:focus-visible, :hover) .title { transform: translateX(-50%) }
+  :root:not(.opening) [data-view="cards"] .deck .topic:is(:focus-visible, :hover) .art { transform: translate(0, -52%) scale(1.06) rotate(-5deg); filter: drop-shadow(0 15px 11px #26132733) }
+  :root:not(.opening) [data-view="cards"] .deck .topic:is(:focus-visible, :hover) .title { transform: translateX(-50%) }
   [data-view="cards"] .title { transition: transform .4s var(--ease) }
 }
 @media (min-width: 761px) and (max-height: 780px) {
-  .home { --header-top: 4.2svh }
+  .home { --header-top: 3.4svh }
   .switch button { width: 100px; height: 39px; font-size: 13px }
   [data-view="list"] .art { width: 43px }
 }
 @media (min-width: 761px) and (max-width: 1050px) {
   .site-header { width: 89% }
   .intro p { font-size: 16px }
-  .home main { padding-top: max(123px, 15.8svh) }
+  .home main { padding-top: max(104px, 13.5svh) }
   [data-view="list"] .deck { width: 90% }
   [data-view="list"] .topic { column-gap: 12px }
   [data-view="list"] .caption { font-size: 14px }
@@ -315,8 +364,8 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   [data-view="cards"] .topic::before, .detail-head::before { content: none }
   .deck .art { filter: drop-shadow(0 4px 4px rgb(26 12 3 / 14%)) }
   .home main {
-    --width: clamp(200px, min(62.5vw, 38svh), 325px);
-    padding: max(104px, 15svh) 0 max(28px, 5.4svh, env(safe-area-inset-bottom));
+    --width: clamp(176px, min(62.5vw, 32.5svh), 325px);
+    padding: max(85px, 11.7svh) 0 max(18px, 4svh, env(safe-area-inset-bottom));
   }
   .site-header { width: calc(100% - 48px); top: max(20px, 3.8svh) }
   .logo img { width: 50px }
@@ -327,8 +376,8 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .contact span { width: 37px; font-size: 19px }
   .intro h1 { font-size: clamp(50px, min(15.2vw, 8.45svh), 84px) }
   .signature { width: clamp(113px, 31vw, 175px); margin-top: clamp(-17px, -3vw, -8px) }
-  .intro p { margin-top: max(20px, 3svh); font-size: clamp(12px, 3.4vw, 16px); letter-spacing: .005em; line-height: 1.95 }
-  .portfolio { padding-top: max(36px, 6svh); gap: max(34px, 4.8svh) }
+  .intro p { margin-top: 14px; font-size: clamp(12px, 3.4vw, 16px); letter-spacing: .005em; line-height: 1.8 }
+  .portfolio { padding-top: 4svh; gap: 3.6svh }
   [data-view="cards"] .deck { height: calc(var(--width) * 1.3) }
   [data-view="cards"] .topic {
     transform: translate(calc(var(--place) * 97% + var(--drag, 0px)), var(--rise)) rotate(calc(var(--place) * 11deg));
@@ -363,7 +412,6 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .record div { display: contents }
   .record img { width: 100%; grid-row: 1 / 3 }
   .record h2 { font-size: clamp(16px,4.8vw,22px); align-self: end }
-  .record p:not(.credit) { grid-column: 1 / -1; font-size: 14px; margin-top: 16px }
   .record .credit { font-size: clamp(10px,2.9vw,13px); align-self: start }
 }
 @media (max-width: 370px) {
@@ -373,10 +421,12 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .intro p { font-size: 3.5vw }
   .paging a { font-size: 12px }
 }
-@media (max-height: 720px) and (max-width: 760px) {
-  .home main { padding-top: 91px; padding-bottom: 22px }
-  .intro p { margin-top: 16px }
-  .portfolio { padding-top: 28px; gap: 25px }
+@media (max-height: 730px) and (max-width: 760px) {
+  .home main { padding-block: 82px max(14px, env(safe-area-inset-bottom)); --width: clamp(150px, min(62.5vw, 28svh), 210px) }
+  .home .site-header { top: 16px }
+  .affiliation { margin-top: 8px }
+  .intro p { margin-top: 9px }
+  .portfolio { padding-top: 2.8svh; gap: 2.6svh }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; transition-delay: 0s !important }
@@ -428,46 +478,74 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .detail-body details[open]::details-content { height: auto }
 }
 
-/* Welcome, highlights and card transitions */
-.curtain { display: none }
-.welcome .curtain {
-  position: fixed; inset: 0; display: grid; place-items: center; z-index: 1000;
-  color: white; background: #101012; pointer-events: none;
-  animation: lift .6s cubic-bezier(.76,0,.24,1) 1.76s forwards;
-}
-.curtain > div { display: grid; place-items: center; font-size: clamp(30px,2.75vw + 20px,64px); animation: vanish .22s ease-in-out 1.76s forwards }
-.curtain span, .curtain img { grid-area: 1/1; transform-origin: center 400%; animation: hello .2s var(--ease) .66s both, goodbye .16s ease-in-out .92s forwards }
-.curtain span::before { content: ""; display: inline-block; background: #507eff; width: .22em; height: .22em; border-radius: 50%; vertical-align: middle; margin-right: .38em }
-.curtain span:first-child { animation-delay: 0s,.54s; animation-duration: .32s,.16s }
-.curtain span:nth-child(3) { animation-delay: 1.04s,1.3s }
-.curtain img { width: clamp(100px,11vw,164px); height: auto; filter: brightness(0) invert(1); animation: hello .26s var(--ease) 1.42s both }
-@keyframes hello { from { opacity: 0; transform: translateY(.32em) rotate(4deg) } to { opacity: 1; transform: none } }
-@keyframes goodbye { to { opacity: 0; transform: translateY(-.32em) rotate(-4deg) } }
-@keyframes vanish { to { opacity: 0; transform: translateY(-.5em) } }
-@keyframes lift { from { clip-path: ellipse(150% 140% at 50% 0) } to { clip-path: ellipse(150% 0 at 50% 0); visibility: hidden } }
+/* Draw the signature one pen stroke at a time while the deck opens. */
 @keyframes arrive { from { opacity: 0; translate: 0 var(--offset, 0px) } }
-@keyframes write { from { stroke-dashoffset: 1 } to { stroke-dashoffset: 0 } }
-.welcome { --start: 1980ms }
-.opening :is(.site-header,.intro > *,.controls,.deck .topic) {
-  animation: arrive var(--duration,480ms) var(--ease) calc(var(--start,0ms) + var(--delay,0ms)) backwards;
+@keyframes name-rise {
+  from { opacity: 0; transform: translateY(.55em) rotate(4deg); clip-path: inset(0 -.12em 57%) }
+  to { opacity: 1; transform: none; clip-path: inset(-.12em) }
 }
-.opening h1 { --offset: 8px; --duration: 560ms; --delay: 60ms }
-.opening .intro p { --offset: 4px; --delay: 140ms }
-.opening .signature path { stroke-dasharray: 1; animation: write .52s ease-in-out calc(var(--start,0ms) + 130ms) backwards }
-.opening .signature path + path { animation-delay: calc(var(--start,0ms) + 350ms) }
-.opening .controls { --delay: 220ms }
-.opening .deck .topic { --duration: 420ms; --offset: 12px; --delay: 450ms }
-.opening .deck .topic:nth-child(1) { --delay: 242ms }
-.opening .deck .topic:nth-child(2) { --delay: 285ms }
-.opening .deck .topic:nth-child(4) { --delay: 408ms }
-.opening .deck .topic:nth-child(5) { --delay: 365ms }
+@keyframes ink {
+  from { stroke-dashoffset: 1; opacity: 0 }
+  8% { opacity: 1 }
+  to { stroke-dashoffset: 0 }
+}
+@keyframes spread {
+  0% {
+    transform: translate(calc(var(--place) * 4%), 13%) rotate(calc(var(--place) * 2deg - 5deg)) scale(.89);
+    animation-timing-function: cubic-bezier(.18,.78,.29,1);
+  }
+  24% {
+    transform: translate(calc(var(--place) * 10%), 1%) rotate(calc(var(--place) * 3deg - 1deg)) scale(.96);
+    animation-timing-function: cubic-bezier(.29,.34,.22,1);
+  }
+  81% {
+    transform: translate(calc(var(--place) * 86%), calc(var(--rise) * 1.025)) rotate(calc(var(--place) * 7.28deg));
+    animation-timing-function: ease-in-out;
+  }
+}
+@keyframes slide-in {
+  from { opacity: 0; translate: calc(var(--place) * -24%) 15px; scale: .94 }
+}
+.name-part { display: inline-block }
+@media (prefers-reduced-motion: no-preference) {
+  .opening { --tick: 1ms }
+  .opening .name-part { transform-origin: 0 95%; animation: name-rise calc(510 * var(--tick)) var(--ease) backwards }
+  .opening .name-part:last-of-type { animation-delay: calc(65 * var(--tick)) }
+  .opening .intro svg path[pathLength] {
+    stroke-dasharray: 1 1.1;
+    animation: ink calc(var(--length) * var(--tick)) linear calc(var(--at) * var(--tick)) backwards;
+  }
+  .opening .rays { --length: 140 }
+  .opening .rays path:first-child { --at: 812 }
+  .opening .rays path:nth-child(2) { --at: 895 }
+  .opening .rays path:last-child { --at: 976 }
+  .opening :is(.affiliation,.intro p,.controls) {
+    --offset: 9px;
+    animation: arrive calc(460 * var(--tick)) var(--ease) calc(var(--at) * var(--tick)) backwards;
+  }
+  .opening .affiliation { --at: 140 }
+  .opening .intro p { --at: 195 }
+  .opening .controls { --at: 320 }
+  @media (min-width: 761px) {
+    .opening .portfolio[data-view="cards"] .deck { animation: arrive 175ms ease-out 85ms backwards }
+    .opening .portfolio[data-view="cards"] .deck .topic { animation: spread 850ms linear 110ms backwards }
+    .opening .portfolio[data-view="cards"] .deck .topic:is(:first-child,:last-child) { animation-duration: 940ms }
+  }
+  @media (max-width: 760px) {
+    .opening { --tick: .54ms }
+    .opening .portfolio[data-view="cards"] .deck .topic { animation: slide-in 310ms var(--ease) 40ms backwards }
+    .opening .portfolio[data-view="cards"] .deck .topic[data-place="0"] { animation-duration: 240ms; animation-delay: 0ms }
+  }
+}
+
+/* Card highlights and page transitions */
 @media (hover:hover) and (pointer:fine) {
   [data-view="cards"] .deck .topic::after {
     content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
     background: linear-gradient(115deg, transparent 38%, #ffffff48 46%, #ffffff14 52%, transparent 60%) 100% 0 / 260% 100% no-repeat;
     opacity: 0; transition: opacity .3s var(--ease), background-position 0s .3s;
   }
-  [data-view="cards"] .deck .topic:is(:hover,:focus-visible)::after { opacity: 1; background-position: 55% 0; transition: opacity .3s var(--ease), background-position 1.1s var(--ease) }
+  :root:not(.opening) [data-view="cards"] .deck .topic:is(:hover,:focus-visible)::after { opacity: 1; background-position: 55% 0; transition: opacity .3s var(--ease), background-position 1.1s var(--ease) }
 }
 .motion { position: fixed; inset: 0; z-index: 10; pointer-events: none; overflow: hidden }
 .motion:empty { display: none }
@@ -482,19 +560,16 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
 .motion .topic:is([data-place]) { z-index: 1; visibility: visible; opacity: 1 }
 .motion .topic.picked { z-index: 6 }
 @media (prefers-reduced-motion: reduce) {
-  .opening .signature path { animation: none }
   .detail-body details::details-content { transition: none }
 }
-@media (max-width: 760px) and (max-height: 680px) {
-  .home main { --width: clamp(177px, min(62.5vw, 34svh), 225px); padding-block: 86px 18px }
-  .portfolio { padding-top: 24px; gap: 23px }
-  .intro p { margin-top: 13px }
-}
-@media (max-width: 760px) and (max-height: 590px) {
-  .home main { padding-block: 78px 14px }
-  .home:lang(en) main { --width: clamp(160px, min(62.5vw, 31svh), 200px) }
-  .portfolio { padding-top: 19px; gap: 19px }
-  .intro p { margin-top: 10px }
+@media (max-width: 760px) and (max-height: 610px) {
+  .home main { padding-block: 73px max(10px, env(safe-area-inset-bottom)); --width: min(46vw, 25svh) }
+  .home:lang(en) .intro p { font-size: 12px; line-height: 1.42 }
+  .home:lang(en) .programs { line-height: 1.28; gap: 3px }
+  .home .site-header { top: 13px }
+  .intro h1 { font-size: 44px }
+  .affiliation, .intro p { margin-top: 5px }
+  .portfolio { padding-top: 13px; gap: 12px }
 }
 
 /* Profile and works */
@@ -621,7 +696,6 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
   .music .detail-body { display: grid; grid-template-columns: 1fr 1.98fr; gap: 40px; align-items: center }
   .record { display: block }
   .record img { width: min(76%,210px); margin: 6px auto 28px }
-  .record p:not(.credit) { margin-top: 15px; font-size: 16px; line-height: 1.85 }
   .music .film { margin: 0 }
   .games .detail-body {
     display: grid; grid-template-columns: 1.6fr 1fr; grid-template-rows: auto auto auto 1fr; gap: 0 34px;
@@ -821,25 +895,34 @@ figcaption { font-size: 12px; color: #65656a; margin-top: 8px }
 @media (min-width: 761px) and (max-width: 1080px) {
   .intro:lang(en) p { width: min(52vw, 29em); text-wrap: balance }
 }
-@media (min-width: 761px) and (max-height: 730px) {
-  .home main { --width: max(145px, min(19.1vw, 29svh)); padding-block: max(82px, 12.7svh) max(16px, 2.8svh) }
-  .intro p { margin-top: 10px }
-  .portfolio { padding-top: 4.8svh }
+@media (min-width: 761px) and (max-height: 780px) {
+  .home main { --width: max(145px, min(19.1vw, 27.5svh)); padding-block: max(90px, 12svh) 18px }
+  .affiliation { margin-top: 8px; font-size: 12px }
+  .intro p { margin-top: 8px; font-size: 15px; line-height: 1.65 }
   .intro:lang(en) .signature { margin-top: -10px }
 }
 @media (prefers-reduced-motion: reduce) {
-  .opening :is(.site-header,.intro > *,.controls,.deck .topic), .detail-body, .detail-heading > div { animation: none }
+  .detail-body, .detail-heading > div { animation: none }
 }
 
 @media (max-width: 760px) {
-  .opening :is(.site-header, .intro > *, .controls, .deck .topic) {
-    animation-duration: .25s;
-    animation-delay: 0s;
-  }
-  .opening .signature path { animation-delay: 0s; animation-duration: .36s }
-  .opening .signature path + path { animation-delay: .13s }
   .detail-heading > div:first-child, .detail-heading .art { animation-duration: .32s }
   .topic:active .art { scale: .97 }
   a, button, summary { touch-action: manipulation }
   [data-view="cards"] .topic { touch-action: pan-y pinch-zoom }
+}
+
+/* Fit the cards into the space left by the bio and the view switch. */
+@supports (height: 1cqh) and selector(:has(*)) {
+  .home main:has(.portfolio[data-view="cards"]) { height: 100svh; overflow: clip visible }
+  .portfolio[data-view="cards"] { container-type: size; min-height: 290px }
+  [data-view="cards"] .deck { --width: clamp(148px, min(19.1vw, (100cqh - 55px) / 1.42), 350px) }
+  @media (max-width: 760px) {
+    .portfolio[data-view="cards"] { min-height: calc(240px + 8svh) }
+    [data-view="cards"] .deck { --width: clamp(144px, min(62.5vw, (100cqh - 51px - 3.6svh) / 1.3), 325px) }
+  }
+  @media (max-width: 760px) and (max-height: 610px) {
+    .portfolio[data-view="cards"] { min-height: 237px }
+    [data-view="cards"] .deck { --width: clamp(124px, min(62.5vw, (100cqh - 63px) / 1.3), 185px) }
+  }
 }

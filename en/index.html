@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <title>Yuji Kasuga | Engineering Portfolio</title>
-  <meta name="description" content="Yuji Kasuga is a full-stack engineer building AI tools and integrating systems with Supabase. Explore his design examples, public code, research, music and games.">
+  <meta name="description" content="Yuji Kasuga is a full-stack engineer who builds internal tools and connects systems with Supabase. Explore his projects, speech recognition research, music and games.">
   <link rel="canonical" href="https://yujikasuga.com/en/">
   <link rel="alternate" hreflang="ja" href="https://yujikasuga.com/">
   <link rel="alternate" hreflang="en" href="https://yujikasuga.com/en/">
@@ -14,8 +14,8 @@
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://yujikasuga.com/en/">
   <meta property="og:title" content="Yuji Kasuga | Engineering Portfolio">
-  <meta property="og:description" content="Yuji Kasuga is a full-stack engineer building AI tools and integrating systems with Supabase. Explore his design examples, public code, research, music and games.">
-  <meta property="og:image" content="https://yujikasuga.com/assets/portfolio-en.jpg?v=1dd61bd4a9cd">
+  <meta property="og:description" content="Yuji Kasuga is a full-stack engineer who builds internal tools and connects systems with Supabase. Explore his projects, speech recognition research, music and games.">
+  <meta property="og:image" content="https://yujikasuga.com/assets/portfolio-en.jpg?v=bd1a93d4f225">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="Yuji Kasuga’s portfolio">
@@ -23,12 +23,14 @@
   <link rel="icon" type="image/svg+xml" href="/assets/yk.svg">
   <link rel="preload" as="image" href="/assets/objects-small.webp" media="(max-width: 760px)">
   <link rel="preload" as="image" href="/assets/objects.webp" media="(width > 760px)">
-  <link rel="stylesheet" href="/style.css?v=5cd8cb0f2c5b">
+  <link rel="stylesheet" href="/style.css?v=03ee796e0dbf">
   <noscript>
     <style>
       .controls, .start-film, .jump, .copy, .chart-head select { display: none !important }
       .chart-head h3::after { content: " · Whisper-small" }
       @media (max-width:760px) {
+        .home main:has(.portfolio[data-view="cards"]) { height: auto }
+        .portfolio[data-view="cards"] { container-type: normal }
         [data-view="cards"] .deck { display: grid; height: auto; justify-items: center; gap: 22px }
         [data-view="cards"] .deck .topic { position: relative; left: auto; visibility: visible; opacity: 1; transform: none }
       }
@@ -39,21 +41,16 @@
     if (['about','music','engineer','research','games','contact'].includes(legacy)) {
       location.replace('/en/' + legacy + '/');
     }
-    try {
-      if (!matchMedia('(max-width: 760px)').matches && !sessionStorage.getItem('yk-greeting') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        sessionStorage.setItem('yk-greeting', 'seen');
-        document.documentElement.classList.add('welcome');
-      }
-    } catch {}
+    const visit = performance.getEntriesByType('navigation')[0]?.type;
+    const returning = visit === 'back_forward' ||
+      (visit !== 'reload' && document.referrer.startsWith(location.origin + '/'));
+    if (!returning && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.add('opening');
+    }
   </script>
-  <script src="/app.js?v=34b3661df888" defer></script>
+  <script src="/app.js?v=cea87e53c689" defer></script>
 </head>
 <body class="home">
-  <div class="curtain" aria-hidden="true">
-    <div><span>Hello</span><span>Bonjour</span><span>こんにちは</span>
-      <img src="/assets/yk.svg" alt="" width="150" height="91">
-    </div>
-  </div>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
     <symbol id="play" viewBox="0 0 24 24">
       <path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1z" fill="currentColor"/>
@@ -108,17 +105,51 @@
   </header>
   <main>
     <section class="intro" aria-label="Introduction">
-      <h1>Yuji Kasuga<svg class="rays" viewBox="0 0 61 56" aria-hidden="true">
-          <path d="M9 30Q11 17 16 5M25 35Q35 21 47 14M32 49Q44 44 55 44" stroke="currentColor" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+      <h1><span class="name-part">Yuji</span><span class="family-gap"> </span><span class="name-part">Kasuga</span><svg class="rays" viewBox="0 0 61 56" aria-hidden="true" stroke="currentColor" stroke-width="6.4" fill="none" stroke-linecap="round">
+          <path pathLength="1" d="M9 30Q11 17 16 5"/>
+          <path pathLength="1" d="M25 35Q35 21 47 14"/>
+          <path pathLength="1" d="M32 49Q44 44 55 44"/>
         </svg>
       </h1>
       <svg class="signature" viewBox="0 0 260 80" role="img" aria-label="Yuji Kasuga">
         <g fill="none" stroke="currentColor" stroke-width="3.15" stroke-linecap="round" stroke-linejoin="round">
-          <path pathLength="1" d="M7 8Q7 34 14 34Q21 36 43 8Q23 26 12 55Q8 67 14 55M34 33Q25 54 33 48Q38 46 49 32Q39 52 47 48L63 33Q49 71 38 66Q32 62 58 46L73 34Q58 61 81 42M68 21l2-2M78 23l1-1"/>
-          <path pathLength="1" d="M112 11Q100 34 92 54L98 43M139 12Q125 16 96 37Q109 34 118 52Q123 60 130 60M145 34Q142 25 126 41Q116 58 138 42L145 34Q129 60 158 36Q171 24 160 30Q151 35 157 41Q165 48 150 51Q142 50 164 44L174 36Q164 60 187 35Q174 59 200 37Q205 33 212 35Q210 29 197 41Q184 59 206 42L212 35Q198 76 185 69Q176 64 218 43Q230 31 235 36Q224 33 216 47Q215 55 236 36Q224 58 254 40"/>
+          <path pathLength="1" style="--at:160;--length:122" d="M7 8Q7 34 14 34Q21 36 43 8Q23 26 12 55Q8 67 14 55"/>
+          <path pathLength="1" style="--at:279;--length:159" d="M34 33Q25 54 33 48Q38 46 49 32Q39 52 47 48L63 33Q49 71 38 66Q32 62 58 46L73 34Q58 61 81 42"/>
+          <path pathLength="1" style="--at:433;--length:36" d="M68 21l2-2"/>
+          <path pathLength="1" style="--at:462;--length:32" d="M78 23l1-1"/>
+          <path pathLength="1" style="--at:491;--length:75" d="M112 11Q100 34 92 54L98 43"/>
+          <path pathLength="1" style="--at:557;--length:78" d="M139 12Q125 16 96 37Q109 34 118 52Q123 60 130 60"/>
+          <path pathLength="1" style="--at:630;--length:368" d="M145 34Q142 25 126 41Q116 58 138 42L145 34Q129 60 158 36Q171 24 160 30Q151 35 157 41Q165 48 150 51Q142 50 164 44L174 36Q164 60 187 35Q174 59 200 37Q205 33 212 35Q210 29 197 41Q184 59 206 42L212 35Q198 76 185 69Q176 64 218 43Q230 31 235 36Q224 33 216 47Q215 55 236 36Q224 58 254 40"/>
         </g>
       </svg>
-      <p>I’m a full-stack engineer building AI tools.<br><span>I also write music, study speech recognition and make games.</span></p>
+      <div class="affiliation">
+        <div class="affiliation-heading">
+          <span>
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8">
+              <path d="M20 10c0 5.1-6.1 10.4-7.7 11.7a.5.5 0 0 1-.6 0C10.1 20.4 4 15.1 4 10a8 8 0 1 1 16 0Z"/>
+              <circle cx="12" cy="10" r="2.9"/>
+            </svg>Tokyo, Japan
+          </span>
+          <span class="university">
+            <svg viewBox="0 0 28 24" aria-hidden="true" fill="currentColor">
+              <path d="M5.8 12.2v5.3c4 4 12.4 4 16.4 0v-5.3l-7.5 3.3a2 2 0 0 1-1.4 0Z"/>
+              <path d="M1.6 7.4 13 2.3a2.4 2.4 0 0 1 2 0l11.4 5.1c.9.4.9 1.3 0 1.7L15 14.2a2.4 2.4 0 0 1-2 0L1.6 9.1c-.9-.4-.9-1.3 0-1.7Z"/>
+              <path d="M25 9v7l-.8 3.3h1.6L25 16" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round"/>
+            </svg>Meiji University
+          </span>
+        </div>
+        <div class="programs">
+          <a href="https://www.meiji.ac.jp/cip/english/undergraduate/ims/about.html" target="_blank" rel="noopener noreferrer">
+            <span>Frontier Media Science, <wbr>School of Interdisciplinary Mathematical Sciences</span>
+            <time datetime="2027-03">Graduating Mar 2027</time>
+          </a>
+          <a href="https://www.meiji.ac.jp/cip/english/graduate/ams/about.html" target="_blank" rel="noopener noreferrer">
+            <span>Graduate School of Advanced Mathematical Sciences</span>
+            <time datetime="2027-04">Starting Apr 2027</time>
+          </a>
+        </div>
+      </div>
+      <p>I’m a full-stack engineer building internal tools.<br><span>I also write music, study speech recognition and make games.</span></p>
     </section>
     <section class="portfolio" aria-label="Portfolio" data-view="cards">
       <div class="deck">
@@ -138,7 +169,7 @@
           <span class="number">03</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
           <span class="art" aria-hidden="true"></span>
           <span class="title">Engineering</span>
-          <span class="caption">AI tools, systems integration and dependency design</span>
+          <span class="caption">Internal tools and systems integration</span>
         </a>
         <a class="topic research" href="/en/research/" data-key="research" data-place="1">
           <span class="number">04</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>

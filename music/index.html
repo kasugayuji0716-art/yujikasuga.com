@@ -15,7 +15,7 @@
   <meta property="og:url" content="https://yujikasuga.com/music/">
   <meta property="og:title" content="音楽制作 | 春日裕次">
   <meta property="og:description" content="オーバーフィット / 第142回明大祭公式テーマソング">
-  <meta property="og:image" content="https://yujikasuga.com/assets/portfolio.jpg?v=59f602d23494">
+  <meta property="og:image" content="https://yujikasuga.com/assets/portfolio.jpg?v=b77dc3390cea">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="春日裕次のポートフォリオ">
@@ -23,18 +23,20 @@
   <link rel="icon" type="image/svg+xml" href="/assets/yk.svg">
   <link rel="preload" as="image" href="/assets/objects-small.webp" media="(max-width: 760px)">
   <link rel="preload" as="image" href="/assets/objects.webp" media="(width > 760px)">
-  <link rel="stylesheet" href="/style.css?v=5cd8cb0f2c5b">
+  <link rel="stylesheet" href="/style.css?v=03ee796e0dbf">
   <noscript>
     <style>
       .controls, .start-film, .jump, .copy, .chart-head select { display: none !important }
       .chart-head h3::after { content: " · Whisper-small" }
       @media (max-width:760px) {
+        .home main:has(.portfolio[data-view="cards"]) { height: auto }
+        .portfolio[data-view="cards"] { container-type: normal }
         [data-view="cards"] .deck { display: grid; height: auto; justify-items: center; gap: 22px }
         [data-view="cards"] .deck .topic { position: relative; left: auto; visibility: visible; opacity: 1; transform: none }
       }
     </style>
   </noscript>
-  <script src="/app.js?v=34b3661df888" defer></script>
+  <script src="/app.js?v=cea87e53c689" defer></script>
   <script src="/assets/vendor/gsap-3.15.1.min.js" defer></script>
   <script src="/motion.js?v=269ed14dd5c1" defer></script>
 </head>
@@ -108,7 +110,14 @@
   <div>
     <h2>オーバーフィット</h2>
     <p class="credit">Sparky　／　作詞・作曲　春日裕次</p>
-    <p>第142回明大祭の公式テーマソング。機械学習の「過学習」を曲名にして、研究や開発で使う言葉を歌詞に織り込みました。</p>
+    <figure class="festival-note">
+      <blockquote>
+        <p>この度、第142回明大祭公式テーマソングを担当させていただきました、Sparkyです。</p>
+        <p>誰もが何かに夢中になり、駆け抜けていく明大祭の熱気や青春のきらめきを一曲に詰め込みました。</p>
+        <p>テーマソング『オーバーフィット』が、来場された皆さんや明大生一人ひとりの特別な瞬間を鮮やかに彩り、記憶に残る思い出となれば幸いです。</p>
+      </blockquote>
+      <figcaption>第142回明大祭パンフレットより</figcaption>
+    </figure>
   </div>
 </article>
 <figure class="film">

@@ -42,11 +42,9 @@ function initHome() {
   const isCarousel = () => mobile.matches && gallery.dataset.view === 'cards';
   let center = Number(read('yk-card') ?? 2);
   if (!topics[center]) center = 2;
-  document.body.classList.add('opening');
-  setTimeout(() => {
-    document.body.classList.remove('opening');
-    document.documentElement.classList.remove('welcome');
-  }, document.documentElement.classList.contains('welcome') ? 2910 : 915);
+  const finishIntro = () => document.documentElement.classList.remove('opening');
+  window.addEventListener('pagehide', finishIntro, { once: true });
+  $('.rays path:last-child').addEventListener('animationend', finishIntro, { once: true });
 
   function arrange() {
     topics.forEach((el, i) => {
@@ -57,6 +55,7 @@ function initHome() {
   }
 
   function choose(i) {
+    finishIntro();
     center = wrap(i);
     save('yk-card', center);
     arrange();
@@ -70,6 +69,7 @@ function initHome() {
 
   function setView(mode, animate = true) {
     if (gallery.dataset.view === mode) return;
+    finishIntro();
     gallery.dataset.view = mode;
     save('yk-view', mode);
     for (const button of $$('[data-mode]')) button.setAttribute('aria-pressed', button.dataset.mode === mode);
@@ -100,6 +100,7 @@ function initHome() {
     if (!dragged && Math.abs(dx) < 7) return;
     if (!dragged && Math.abs(dx) < Math.abs(e.clientY - gesture.y)) { gesture = null; return; }
     if (!dragged) {
+      finishIntro();
       dragged = true;
       deck.setPointerCapture(e.pointerId);
       deck.classList.add('dragging');
