@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <title>Yuji Kasuga | Engineering Portfolio</title>
+  <meta name="description" content="Explore Yuji Kasuga’s web automation tools, original music, speech recognition research and VR archery game.">
+  <link rel="canonical" href="https://yujikasuga.com/en/">
+  <link rel="alternate" hreflang="ja" href="https://yujikasuga.com/">
+  <link rel="alternate" hreflang="en" href="https://yujikasuga.com/en/">
+  <link rel="alternate" hreflang="x-default" href="https://yujikasuga.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://yujikasuga.com/en/">
+  <meta property="og:title" content="Yuji Kasuga | Engineering Portfolio">
+  <meta property="og:description" content="Explore Yuji Kasuga’s web automation tools, original music, speech recognition research and VR archery game.">
+  <meta property="og:image" content="https://yujikasuga.com/assets/portfolio-en.jpg?v=d2aefb6cc4b8">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Yuji Kasuga’s portfolio">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/assets/yk.svg">
+  <link rel="preload" as="image" href="/assets/objects.webp">
+  <link rel="stylesheet" href="/style.css?v=000a15d22296">
+  <noscript>
+    <style>
+      .controls, .start-film, .jump, .copy { display: none !important }
+      @media (max-width:760px) {
+        [data-view="cards"] .deck { display: grid; height: auto; justify-items: center; gap: 22px }
+        [data-view="cards"] .deck .topic { position: relative; left: auto; visibility: visible; opacity: 1; transform: none }
+      }
+    </style>
+  </noscript>
+  <script>
+    const legacy = location.hash.slice(1);
+    if (['about','music','engineer','research','games','contact'].includes(legacy)) {
+      location.replace('/en/' + legacy + '/');
+    }
+    try {
+      if (!sessionStorage.getItem('yk-greeting') && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sessionStorage.setItem('yk-greeting', 'seen');
+        document.documentElement.classList.add('welcome');
+      }
+    } catch {}
+  </script>
+  <script src="/app.js?v=1708975f1f6d" defer></script>
+</head>
+<body class="home">
+  <div class="curtain" aria-hidden="true">
+    <div><span>Hello</span><span>Bonjour</span><span>こんにちは</span>
+      <img src="/assets/yk.svg" alt="" width="150" height="91">
+    </div>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24">
+      <path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1z" fill="currentColor"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 24 24">
+      <path d="M4.5 19.5 19 5M5.5 5H19v13.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="github" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 .7a11.6 11.6 0 0 0-3.67 22.61c.58.11.79-.25.79-.56v-2.17c-3.22.7-3.9-1.37-3.9-1.37-.53-1.35-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.16.08 1.78 1.19 1.78 1.19 1.04 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.28-1.29-5.28-5.73 0-1.27.46-2.3 1.2-3.12-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.07a4.5 4.5 0 0 1 1.2 3.12c0 4.46-2.72 5.43-5.3 5.71.42.36.78 1.07.78 2.16v3.21c0 .31.21.67.79.56A11.6 11.6 0 0 0 12 .7Z"/>
+    </symbol>
+    <symbol id="x" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M1 1.5h6.64l5.84 7.79 6.77-7.79h2.36l-8.04 9.23L23 22.5h-6.6l-6.23-8.36-7.26 8.36H.54l8.51-9.79L1 1.5Zm3.25 1.66 13 17.7h2.48l-13-17.7Z"/>
+    </symbol>
+    <symbol id="cards-icon" viewBox="0 0 24 24">
+      <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+        <rect x="10" y="3.5" width="11.5" height="16" rx="2.1" transform="rotate(12 16 11.5)"/>
+        <path d="m7.6 5-4.2 1a2 2 0 0 0-1.5 2.4l2.5 11a2 2 0 0 0 2.4 1.5l3-.7"/>
+      </g>
+    </symbol>
+    <symbol id="list-icon" viewBox="0 0 24 24">
+      <path d="M8 5.5h13m-13 6.5h13M8 18.5h13M3 5.5h.2M3 12h.2M3 18.5h.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="chevron" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+  <header class="site-header">
+    <a class="logo" href="/en/" aria-label="Yuji Kasuga home">
+      <img src="/assets/yk.svg" alt="YK" width="68" height="42">
+    </a>
+    <nav aria-label="Menu">
+      <details class="language">
+        <summary aria-label="Select language, English">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.65">
+            <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/>
+          </svg>
+          English<svg aria-hidden="true"><use href="#chevron"/></svg>
+        </summary>
+        <div>
+          <a href="/" lang="ja" hreflang="ja">日本語</a>
+          <a href="/en/" lang="en" hreflang="en" aria-current="page">English</a>
+        </div>
+      </details>
+      <a class="social" href="https://github.com/kasugayuji0716-art" target="_blank" rel="noopener noreferrer" aria-label="GitHub (new tab)">
+        <svg aria-hidden="true"><use href="#github"/></svg>
+      </a>
+      <a class="social" href="https://x.com/YujiKasuga88667" target="_blank" rel="noopener noreferrer" aria-label="X (new tab)">
+        <svg aria-hidden="true"><use href="#x"/></svg>
+      </a>
+      <a class="contact" href="/en/contact/">Contact<span><svg aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-label="Introduction">
+      <h1>Yuji Kasuga<svg class="rays" viewBox="0 0 61 56" aria-hidden="true">
+          <path d="M9 30Q11 17 16 5M25 35Q35 21 47 14M32 49Q44 44 55 44" stroke="currentColor" stroke-width="6.4" fill="none" stroke-linecap="round"/>
+        </svg>
+      </h1>
+      <svg class="signature" viewBox="0 0 260 80" role="img" aria-label="Yuji Kasuga">
+        <g fill="none" stroke="currentColor" stroke-width="3.15" stroke-linecap="round" stroke-linejoin="round">
+          <path pathLength="1" d="M7 8Q7 34 14 34Q21 36 43 8Q23 26 12 55Q8 67 14 55M34 33Q25 54 33 48Q38 46 49 32Q39 52 47 48L63 33Q49 71 38 66Q32 62 58 46L73 34Q58 61 81 42M68 21l2-2M78 23l1-1"/>
+          <path pathLength="1" d="M112 11Q100 34 92 54L98 43M139 12Q125 16 96 37Q109 34 118 52Q123 60 130 60M145 34Q142 25 126 41Q116 58 138 42L145 34Q129 60 158 36Q171 24 160 30Q151 35 157 41Q165 48 150 51Q142 50 164 44L174 36Q164 60 187 35Q174 59 200 37Q205 33 212 35Q210 29 197 41Q184 59 206 42L212 35Q198 76 185 69Q176 64 218 43Q230 31 235 36Q224 33 216 47Q215 55 236 36Q224 58 254 40"/>
+        </g>
+      </svg>
+      <p>I build tools to automate web development.<br><span>I also write music, study speech recognition and make games.</span></p>
+    </section>
+    <section class="portfolio" aria-label="Portfolio" data-view="cards">
+      <div class="deck">
+        <a class="topic about" href="/en/about/" data-key="about" data-place="-2">
+          <span class="number">01</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
+          <span class="art" aria-hidden="true"></span>
+          <span class="title">About</span>
+          <span class="caption">My background and experience</span>
+        </a>
+        <a class="topic music" href="/en/music/" data-key="music" data-place="-1">
+          <span class="number">02</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
+          <span class="art" aria-hidden="true"></span>
+          <span class="title">Music</span>
+          <span class="caption">Overfit / Official song for the 142nd Meidai Festival</span>
+        </a>
+        <a class="topic engineer" href="/en/engineer/" data-key="engineer" data-place="0">
+          <span class="number">03</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
+          <span class="art" aria-hidden="true"></span>
+          <span class="title">Engineering</span>
+          <span class="caption">webcreate-bot-v3 / auto-polish-v2</span>
+        </a>
+        <a class="topic research" href="/en/research/" data-key="research" data-place="1">
+          <span class="number">04</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
+          <span class="art" aria-hidden="true"></span>
+          <span class="title">Research</span>
+          <span class="caption">Speech recognition with a throat microphone</span>
+        </a>
+        <a class="topic games" href="/en/games/" data-key="games" data-place="2">
+          <span class="number">05</span><svg class="open" aria-hidden="true"><use href="#arrow"/></svg>
+          <span class="art" aria-hidden="true"></span>
+          <span class="title">Games</span>
+          <span class="caption">A VR archery game built in Unity</span>
+        </a>
+      </div>
+      <div class="controls">
+        <button type="button" class="step prev" aria-label="Previous card"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+        <div class="switch" role="group" aria-label="View">
+          <button type="button" data-mode="cards" aria-pressed="true"><svg aria-hidden="true"><use href="#cards-icon"/></svg>Cards</button>
+          <button type="button" data-mode="list" aria-pressed="false"><svg aria-hidden="true"><use href="#list-icon"/></svg>List</button>
+        </div>
+        <button type="button" class="step next" aria-label="Next card"><svg aria-hidden="true"><use href="#chevron"/></svg></button>
+      </div>
+      <span class="sr-only" aria-live="polite" id="announcement"></span>
+    </section>
+  </main>
+  <div class="motion" data-view="cards" aria-hidden="true"></div></body>
+</html>
